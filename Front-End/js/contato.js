@@ -29,12 +29,12 @@ form.addEventListener("submit", async function(event){
     */
     try{
         // 6. Envia os dados para o servidor usando fetch()
-        const resposta = await fetch("https://cafe-central-ofc-mbgd.onrender.com/mensagem",{
+        const resposta = await fetch("http://127.0.0.1:3000/mensagem",{
             method:"POST", // POST = estamos enviando dados
             headers: {
                 "Content-Type":"application/json" // avisa que formato é JSON
             },
-            body: JSON.stringify(novaMensagem) 
+            body: JSON.stringify(novaMensagem)
                 // Converte o objeto para texto JSON
         });
         
@@ -51,8 +51,7 @@ form.addEventListener("submit", async function(event){
         }catch(erro){
             // 10. Se algo der errado, avisa o usuário
             alert(`Erro: ${erro}`);
-        };
-        
+        }; 
 });
 
 

@@ -26,9 +26,9 @@ const app = express();
 
 // 7. Cria uma lista de instância de conexões
 const listOrigins = [
-    "http://localhost:5501", // ambiente local (live server)
-    "http://127.0.0.1:5501", // variação de localhost
-    "https://alexsabepocoemuito.github.io" // dominio do frontend em produção
+    "http://localhost:5500", // ambiente local (live server)
+    "http://127.0.0.1:5500", // variação de localhost
+    "https://EduardoDev421.github.io" // dominio do frontend em produção
 ]
 
 // 8. Ativa o CORS - libera a comunicação entre front-end e back-end
@@ -97,11 +97,8 @@ app.post("/mensagem", async (req,res) => {
 
     // 10 - O servidor envia uma mensagem de volta no formato JSON
     res.status(201).json({mensagem: "Mensagem enviada com sucesso"});
-
-    //11. Envia uma mensagem de volta para o navegador
-    res.send("Mensagem recebida com sucesso!");
     } catch(erro){
-        console.error(error);
+        console.error(erro);
         return res.status(500).json({ mensagem: "Erro interno no servidor" });
     }
 });

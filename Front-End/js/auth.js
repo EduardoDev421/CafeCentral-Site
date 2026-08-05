@@ -1,6 +1,6 @@
 const formCadastro = document.getElementById("formCadastro");
 const formLogin = document.getElementById("formLogin");
-const API_URL = "https://cafe-central-ofc-mbgd.onrender.com";
+const API_URL = "http://localhost:5500";
 
 if (formCadastro) {
     formCadastro.addEventListener("submit", async function(event) {
