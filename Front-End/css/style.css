@@ -31,6 +31,19 @@ header.topo a {
     justify-content: center;
 }
 
+.icones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.icones a,img{
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: row;
+    margin-top: 10px;
+}
+
 /* ======= MENU DE NAVEGAÇÃO ======= */
 nav.menu {
     display: flex;

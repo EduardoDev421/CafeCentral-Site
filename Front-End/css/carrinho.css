@@ -1,0 +1,167 @@
+/* ===========================
+   LAYOUT DO CARRINHO
+===========================*/
+
+.carrinho-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin: 100px 50px 50px;
+}
+
+/* ===========================
+   LISTA DE PRODUTOS
+===========================*/
+
+.cardapio-titulo {
+    text-align: center;
+    color: #ab886d;
+}
+
+.carrinho-lista {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.produtoCarrinho {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+}
+
+.produtoCarrinho img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.informacoes {
+    flex: 1;
+}
+
+.informacoes h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.informacoes p {
+    margin: 0.25rem 0;
+    color: #666;
+}
+
+.quantidade {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0.5rem 0;
+}
+
+.quantidade button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.quantidade span {
+    min-width: 30px;
+    text-align: center;
+}
+
+.subtotal {
+    font-weight: bold;
+    color: #8B6F47;
+}
+
+.remover {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+.carrinho-vazio {
+    text-align: center;
+    padding: 3rem;
+}
+
+.carrinho-vazio h2 {
+    color: #8B6F47;
+}
+
+/* ===========================
+   RESUMO DO PEDIDO
+===========================*/
+
+.carrinho-resumo {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.carrinho-resumo h2 {
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+
+.resumo-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 1rem 0;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.resumo-total {
+    display: flex;
+    justify-content: space-between;
+    margin: 1.5rem 0;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #8B6F47;
+}
+
+.btn-finalizar {
+    width: 100%;
+    padding: 1rem;
+    background: #8B6F47;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-bottom: 0.5rem;
+}
+
+.btn-finalizar:hover {
+    background: #6B5437;
+}
+
+.btn-continuar {
+    width: 100%;
+    padding: 1rem;
+    background: white;
+    color: #8B6F47;
+    border: 2px solid #8B6F47;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn-continuar:hover {
+    background: #f5f5f5;
+}

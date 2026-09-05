@@ -1,0 +1,119 @@
+/* ===========================
+   DETALHES DO PRODUTO
+===========================*/
+
+.detalhe{
+    background:#ab886d;
+    max-width:900px;
+    margin:40px auto;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+.detalhe-imagem{
+    display:block;
+    max-width:400px;
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    margin:0 auto 30px;
+    border-radius:12px;
+    border-bottom:3px solid #e4ad76;
+}
+
+.detalhe-info h1{
+    color:#3a2f28;
+    font-size:2rem;
+    margin-bottom:15px;
+}
+
+.detalhe-desc{
+    color:#3a2f30;
+    font-size:1.05rem;
+    line-height:1.7;
+    margin-bottom:20px;
+    max-width:600px;
+}
+
+.detalhe-info .preco{
+    display:block;
+    font-size:1.6rem;
+    font-weight:bold;
+    color:#e4ad76;
+    margin:0 0 25px;
+}
+
+.detalhe-acoes{
+    display:flex;
+    flex-direction:row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-carrinho{
+    padding:14px 28px;
+    border:none;
+    border-radius:12px;
+    background:#e4ad76;
+    color:#202427;
+    border: 1px solid #202427;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-carrinho:hover{
+    color:#fff;
+    background-color: #202427;
+    border: 1px solid #202427;
+}
+
+.detalhe-acoes a{
+    text-decoration:none;
+}
+
+.btn-voltar{
+    padding:14px 28px;
+    border:2px solid #202427;
+    border-radius:10px;
+    background:transparent;
+    color:#202427;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-voltar:hover{
+    background:#202427;
+    color:#fff;
+}
+
+/* ===========================
+   RESPONSIVO - MOBILE
+===========================*/
+
+@media (max-width:768px){
+    .detalhe{
+        margin:20px 15px;
+        padding:25px 20px;
+    }
+
+    .detalhe-imagem{
+        height:220px;
+    }
+
+    .detalhe-info h1{
+        font-size:1.5rem;
+    }
+
+    .detalhe-desc{
+        font-size:0.95rem;
+    }
+
+    .detalhe-info .preco{
+        font-size:1.3rem;
+    }
+}
