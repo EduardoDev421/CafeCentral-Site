@@ -1,0 +1,52 @@
+<svg width="30" height="30" viewBox="0 0 30 30"
+     fill="none" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- Toldo -->
+    <path
+        d="M5 10H25L23 15H7L5 10Z"
+        stroke="#5A4028"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+    />
+
+    <!-- Divisões do toldo -->
+    <path
+        d="M8 10L9 15"
+        stroke="#5A4028"
+        stroke-width="1.5"
+    />
+
+    <path
+        d="M13 10L13.5 15"
+        stroke="#5A4028"
+        stroke-width="1.5"
+    />
+
+    <path
+        d="M18 10L17.5 15"
+        stroke="#5A4028"
+        stroke-width="1.5"
+    />
+
+    <path
+        d="M23 10L21 15"
+        stroke="#5A4028"
+        stroke-width="1.5"
+    />
+
+    <!-- Estrutura -->
+    <path
+        d="M8 15V24H22V15"
+        stroke="#5A4028"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+    />
+
+    <!-- Porta -->
+    <path
+        d="M13 24V18H17V24"
+        stroke="#5A4028"
+        stroke-width="1.6"
+    />
+
+</svg>

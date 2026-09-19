@@ -1,0 +1,46 @@
+<svg
+    width="70"
+    height="70"
+    viewBox="0 0 70 70"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+>
+
+    <!-- Caule principal -->
+    <path
+        d="M26 49C31 41 36 34 45 25"
+        stroke="#D99545"
+        stroke-width="1.8"
+        stroke-linecap="round"
+    />
+
+    <!-- Folha superior -->
+    <path
+        d="M36 34
+           C36 27 41 22 48 21
+           C48 28 44 34 36 34Z"
+        stroke="#D99545"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+    />
+
+    <!-- Folha esquerda -->
+    <path
+        d="M31 40
+           C25 40 21 37 20 32
+           C26 31 31 34 31 40Z"
+        stroke="#D99545"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+    />
+
+    <!-- Folha inferior -->
+    <path
+        d="M28 45
+           C22 45 19 42 18 38
+           C24 38 28 40 28 45Z"
+        stroke="#D99545"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+    />
+</svg>

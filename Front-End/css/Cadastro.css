@@ -1,0 +1,409 @@
+/* ======= CONFIGURAÇÕES GERAIS ======= */
+body {
+    font-family: "Playfair Display", serif;
+    margin: 0;
+    padding: 0;
+    color: #F4E5D0;
+    background-color: #412D1C;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ======= CABEÇALHO ======= */
+header.topo {
+    background-color: #AB886D;
+    color: #F4E5D0;
+    padding: 20px;
+}
+
+header.topo a { 
+    text-decoration: none;
+    font-size: 30px;
+}
+
+.logo {
+    text-align: center;
+}
+
+.logo a, img {
+    display: flex;
+    justify-content: center;
+}
+
+.icones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.icones a,img{
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: row;
+}
+
+/* ======= MENU DE NAVEGAÇÃO ======= */
+nav.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav.menu a {
+    color: #faf7f3;
+    margin: 5px 50px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+}
+
+nav.menu a:hover {
+    color: #e4ad76;
+}
+
+nav.menu a.ativo {
+    color: #e4ad76;
+    border-bottom: 3px solid #e4ad76;
+    padding-bottom: 5px;
+}
+
+/* ======= CADASTRO ======= */
+
+.BackGroundCardastro {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-image: url("../img/BackGroundCadastro.png");
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+
+.ConteudoCadastro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.TextInicio {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.TextInicio h2{
+    color: #DFA45F;
+    font-size: 20px;
+    margin: 0;
+    margin-bottom: 5px;
+}
+
+.TextInicio h1{
+    color: #F4E8D7;
+    font-size: 45px;
+    margin: 0;
+}
+
+.separadorMenor {
+    display: flex;
+    justify-content: center;
+    width: 100px;
+    height: 2px;
+    background: #d99a50;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.linha {
+    width: 120px;
+    height: 1px;
+    background: #DFA45F;
+}
+
+.icone {
+    width: 13px;
+    height: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3A2110;
+    background: #DFA45F;
+    border-radius: 50%;
+    font-size: 7px;
+    transform: rotate(45deg);
+}
+
+.TextInicio p{
+    color: #E9DCCB;
+    font-size: 15px;
+}
+
+.ContainerCadastro {
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #95602F;
+    border-radius: 20px;
+    margin: 10px 100px 100px 100px;
+}
+
+.FundoContainer {
+    width: 1000px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-image: url("../img/BackgroundCardCadastro.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 22px;
+    overflow: hidden;
+    padding: 30px 55px;
+    gap: 55px;
+}
+
+.introCadastro {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #f4e4cf;
+    margin-bottom: 150px;
+}
+
+.introLogo {
+    width: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.introLogo img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.introCadastro h2 {
+    margin: 0;
+    color: #F2E5D3;
+    font-family: "Playfair Display", serif;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.introCadastro h2 span {
+    color: #E0A15D;
+    font-family: "Great Vibes", cursive;
+    font-size: 38px;
+    font-weight: 400;
+}
+
+.TextInicio .separador {
+    width: 205px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0 8px;
+}
+
+.TextInicio .linha {
+    width: 150px;
+    height: 1px;
+    background: #d99a50;
+}
+
+.TextInicio .icone {
+    position: relative;
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #d99a50;
+    transform: rotate(25deg);
+}
+
+.TextInicio .icone::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 9px;
+    left: 6px;
+    top: 2px;
+    background: #4b250e;
+    border-radius: 50%;
+}
+
+.introCadastro p {
+    margin-top: 18px;
+    color: #E4D5C2;
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.FormularioCadastro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 50%;
+    padding-left: 25px;
+    border-left: 1px solid rgba(206, 145, 76, 0.35);
+}
+
+.FormCadastro {
+    display: flex;
+    flex-direction: column;
+}
+
+.FormCadastro label {
+    color: #F1E7DA;
+    font-size: 15px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+.inputBox {
+    display: flex;
+    align-items: center;
+    width: 400px;
+    height: 42px;
+    background: #53331E;
+    border: 1px solid #80532D;
+    border-radius: 12px;
+    padding: 0 14px;
+}
+
+.inputBox svg {
+    width: 16px;
+    height: 16px;
+    margin-right: 12px;
+    fill: none;
+    stroke: #E4D5C2;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.inputBox input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #F1E7DA;
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+}
+
+.inputBox input::placeholder {
+    color: #B9A18A;
+}
+
+.inputBox:focus-within {
+    border-color: #E0A15D;
+}
+
+.BtnCadastrar {
+    background-color: #DFA45F;
+    border: 1px solid #DFA45F;
+    color: #53331E;
+    border-radius: 10px;
+    margin-top: 20px;
+    padding: 10px 150px;
+    cursor: pointer;
+}
+
+.BtnCadastrar:hover {
+    background-color: #53331E;
+    border: 1px solid #53331E;
+    color: #DFA45F;
+    transition: 0.5s;
+    border-radius: 10px;
+    margin-top: 20px;
+    padding: 10px 150px;
+    cursor: pointer;
+}
+
+.FormularioCadastro p {
+    margin-bottom: 10px;
+}
+
+.FormularioCadastro p a{
+    text-decoration: none;
+    color: #F1E7DA;
+    font-size: 15px;
+}
+
+.FormularioCadastro p a span{
+    color: #e4ad76
+}
+
+/* ======= RODAPÉ ======= */
+footer.rodape {
+    background-color: #202427;
+    color: #ffff;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+footer.rodape a {
+    color: #e4ad76;
+    text-decoration: none;
+}
+
+footer.rodape a:hover {
+    text-decoration: underline;
+}
+
+footer.rodape p {
+    margin: 5px 0;
+}
+
+/* ======= RESPONSIVO ======= */
+@media (max-width: 768px) {
+    nav.menu {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav.menu a {
+        margin: 10px 15px;
+        font-size: 0.9em;
+    }
+
+    header.topo {
+        padding: 15px;
+    }
+
+    footer.rodape {
+        font-size: 12px;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    nav.menu a {
+        margin: 8px 10px;
+        font-size: 0.8em;
+    }
+
+    header.topo {
+        padding: 10px;
+    }
+}

@@ -1,0 +1,865 @@
+/* ======= CONFIGURAÇÕES GERAIS ======= */
+body {
+    font-family: "Playfair Display", serif;
+    margin: 0;
+    padding: 0;
+    color: #F4E5D0;
+    background-color: #412D1C;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ======= CABEÇALHO ======= */
+header.topo {
+    background-color: #AB886D;
+    color: #F4E5D0;
+    padding: 20px;
+}
+
+header.topo a { 
+    text-decoration: none;
+    font-size: 30px;
+}
+
+.logo {
+    text-align: center;
+}
+
+.logo a, img {
+    display: flex;
+    justify-content: center;
+}
+
+.icones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.icones a,img{
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: row;
+}
+
+/* ======= MENU DE NAVEGAÇÃO ======= */
+nav.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav.menu a {
+    color: #faf7f3;
+    margin: 5px 50px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+}
+
+nav.menu a:hover {
+    color: #e4ad76;
+}
+
+nav.menu a.ativo {
+    color: #e4ad76;
+    border-bottom: 3px solid #e4ad76;
+    padding-bottom: 5px;
+}
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.BackGroundLogin {
+
+    width: 100%;
+    min-height: 100vh;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 120px 30px 40px;
+
+    background-image:
+        linear-gradient(
+            rgba(20, 8, 2, 0.35),
+            rgba(20, 8, 2, 0.35)
+        ),
+        url("../img/BackGroundCadastro.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.ContainerLogin {
+
+    width: 750px;
+    min-height: 450px;
+
+    display: flex;
+
+    border: 1px solid #95602F;
+
+    border-radius: 17px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(65, 32, 13, 0.95),
+            rgba(31, 15, 6, 0.96)
+        );
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.55);
+}
+
+
+/* =====================================================
+   CONTEÚDO DO CARD
+===================================================== */
+
+.FundoContainer {
+
+    width: 100%;
+
+    display: flex;
+
+    padding: 30px 35px;
+
+    background-image:
+        linear-gradient(
+            rgba(30, 12, 3, 0.18),
+            rgba(30, 12, 3, 0.18)
+        ),
+        url("../img/BackgroundCardCadastro.png");
+
+    background-size: cover;
+    background-position: center;
+
+    border-radius: 17px;
+}
+
+
+/* =====================================================
+   LADO ESQUERDO
+===================================================== */
+
+.introLogin {
+
+    width: 48%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 10px 25px;
+
+    position: relative;
+}
+
+
+/* =====================================================
+   LOGO DO CARD
+===================================================== */
+
+.introLogo {
+
+    width: 120px;
+
+    margin-bottom: 12px;
+}
+
+.introLogo img {
+
+    width: 100%;
+    height: auto;
+
+    display: block;
+}
+
+
+/* =====================================================
+   TÍTULO
+===================================================== */
+
+.introLogin h2 {
+
+    color: #F2E5D3;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 26px;
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    text-align: center;
+}
+
+.introLogin h2 span {
+
+    color: #E0A15D;
+
+    font-family: "Great Vibes", cursive;
+
+    font-size: 38px;
+
+    font-weight: 400;
+}
+
+
+/* =====================================================
+   LINHA
+===================================================== */
+
+.separadorMenor {
+
+    width: 65px;
+    height: 1px;
+
+    background: #D99A50;
+
+    margin: 14px 0;
+}
+
+
+/* =====================================================
+   TEXTO
+===================================================== */
+
+.introLogin p {
+
+    color: #E4D5C2;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   FORMULÁRIO
+===================================================== */
+
+.FormularioLogin {
+
+    width: 52%;
+
+    padding-left: 32px;
+
+    border-left:
+        1px solid rgba(206, 145, 76, 0.30);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+.FormularioLogin h1 {
+
+    margin: 0;
+
+    color: #E7B36F;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   SUBTÍTULO
+===================================================== */
+
+.subtituloLogin {
+
+    margin: 7px 0 10px;
+
+    color: #E4D5C2;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 9px;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.FormLogin {
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* =====================================================
+   LABEL
+===================================================== */
+
+.FormLogin label {
+
+    color: #F1E7DA;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 9px;
+
+    font-weight: 500;
+
+    margin-top: 8px;
+    margin-bottom: 5px;
+}
+
+
+/* =====================================================
+   INPUT
+===================================================== */
+
+.inputBox {
+
+    width: 100%;
+    height: 37px;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 11px;
+
+    background: rgba(83, 51, 30, 0.72);
+
+    border: 1px solid #80532D;
+
+    border-radius: 10px;
+
+    transition: 0.3s;
+}
+
+.inputBox:focus-within {
+
+    border-color: #E0A15D;
+
+    box-shadow:
+        0 0 8px rgba(224, 161, 93, 0.15);
+}
+
+
+/* =====================================================
+   ÍCONE DOS INPUTS
+===================================================== */
+
+.inputBox > svg {
+
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+
+    margin-right: 9px;
+
+    fill: none;
+
+    stroke: #E4D5C2;
+
+    stroke-width: 1.5;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =====================================================
+   INPUT TEXT
+===================================================== */
+
+.inputBox input {
+
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #F1E7DA;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 9px;
+}
+
+.inputBox input::placeholder {
+
+    color: #B9A18A;
+}
+
+
+/* =====================================================
+   OLHO
+===================================================== */
+
+.btnOlho {
+
+    width: 22px;
+    height: 22px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.btnOlho svg {
+
+    width: 14px;
+    height: 14px;
+
+    fill: none;
+
+    stroke: #CDB39B;
+
+    stroke-width: 1.5;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =====================================================
+   ESQUECEU A SENHA
+===================================================== */
+
+.esqueciSenha {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-top: 6px;
+}
+
+.esqueciSenha a {
+
+    color: #DFA45F;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 8px;
+
+    text-decoration: none;
+}
+
+.esqueciSenha a:hover {
+
+    color: #F1E7DA;
+
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   BOTÃO ENTRAR
+===================================================== */
+
+.BtnEntrar {
+
+    width: 100%;
+    height: 37px;
+
+    margin-top: 15px;
+
+    border: 1px solid #DFA45F;
+
+    border-radius: 10px;
+
+    background: #E3AA69;
+
+    color: #321707;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.BtnEntrar:hover {
+
+    background: #53331E;
+
+    color: #DFA45F;
+}
+
+.seta {
+
+    font-size: 16px;
+
+    margin-left: 8px;
+}
+
+
+/* =====================================================
+   OU
+===================================================== */
+
+.ou {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 12px 0;
+}
+
+.ou span {
+
+    flex: 1;
+
+    height: 1px;
+
+    background: rgba(214, 160, 94, 0.55);
+}
+
+.ou p {
+
+    margin: 0;
+
+    color: #E4D5C2;
+
+    font-size: 9px;
+}
+
+
+/* =====================================================
+   GOOGLE
+===================================================== */
+
+.BtnGoogle {
+
+    width: 100%;
+    height: 37px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border: 1px solid #D08B3C;
+
+    border-radius: 9px;
+
+    background: transparent;
+
+    color: #F1E7DA;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 9px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.BtnGoogle:hover {
+
+    background: rgba(223, 164, 95, 0.08);
+}
+
+
+/* =====================================================
+   GOOGLE
+===================================================== */
+
+.GoogleIcon {
+
+    font-family: Arial, sans-serif;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    color: #4285F4;
+}
+
+
+/* =====================================================
+   CADASTRO
+===================================================== */
+
+.linkCadastro {
+
+    margin: 14px 0 0;
+
+    text-align: center;
+
+    color: #D8C6B3;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 8px;
+}
+
+.linkCadastro a {
+
+    color: #DFA45F;
+
+    text-decoration: none;
+
+    margin-left: 3px;
+}
+
+.linkCadastro a:hover {
+
+    color: #F1E7DA;
+
+    text-decoration: underline;
+}
+
+
+/* ======= RODAPÉ ======= */
+footer.rodape {
+    background-color: #202427;
+    color: #ffff;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+footer.rodape a {
+    color: #e4ad76;
+    text-decoration: none;
+}
+
+footer.rodape a:hover {
+    text-decoration: underline;
+}
+
+footer.rodape p {
+    margin: 5px 0;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 850px) {
+
+    header.topo {
+
+        height: 80px;
+
+        padding: 0 4%;
+    }
+
+    .logo img {
+
+        width: 70px;
+    }
+
+    nav.menu {
+
+        gap: 25px;
+    }
+
+    nav.menu a {
+
+        font-size: 12px;
+    }
+
+
+    .ContainerLogin {
+
+        width: 90%;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    header.topo {
+
+        height: auto;
+
+        padding: 12px 20px;
+
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+    nav.menu {
+
+        gap: 18px;
+    }
+
+    nav.menu a {
+
+        font-size: 11px;
+    }
+
+
+    .BackGroundLogin {
+
+        padding: 150px 15px 30px;
+    }
+
+
+    .ContainerLogin {
+
+        width: 100%;
+
+        min-height: auto;
+    }
+
+
+    .FundoContainer {
+
+        flex-direction: column;
+
+        padding: 30px 22px;
+    }
+
+
+    .introLogin {
+
+        width: 100%;
+
+        padding: 5px 10px 25px;
+    }
+
+
+    .FormularioLogin {
+
+        width: 100%;
+
+        padding-left: 0;
+        padding-top: 25px;
+
+        border-left: none;
+
+        border-top:
+            1px solid rgba(206, 145, 76, 0.30);
+    }
+}
+
+
+/* =====================================================
+   CELULAR PEQUENO
+===================================================== */
+
+@media (max-width: 400px) {
+
+    nav.menu {
+
+        gap: 10px;
+    }
+
+    nav.menu a {
+
+        font-size: 10px;
+    }
+
+
+    .BackGroundLogin {
+
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+
+    .FundoContainer {
+
+        padding: 25px 18px;
+    }
+
+
+    .introLogo {
+
+        width: 100px;
+    }
+
+
+    .introLogin h2 {
+
+        font-size: 23px;
+    }
+
+
+    .introLogin h2 span {
+
+        font-size: 34px;
+    }
+}

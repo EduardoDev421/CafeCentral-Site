@@ -1,87 +1,161 @@
-import { adicionarCarrinho } from "./carrinho.js";
+const BuscarItens = document.getElementById("BuscarItens");
+const filtroTipo = document.getElementById("filtroTipo");
+const filtroCategoria = document.getElementById("filtroCategoria");
+const ordenacao = document.getElementById("ordenacao");
 
-const listaItensContainer = document.querySelector("#ListaItens");
-const buscaInput = document.querySelector("#BuscarItens");
-const botoesCategoria = document.querySelectorAll(".btnCategoria");
+const ListaItens = document.getElementById("ListaItens");
 
-let itensCardapio = [];
+let produtosCardapio = [];
+let produtosOriginais = [];
 
-async function carregarCardapio() {
-    try {
-        const resposta = await fetch("../data/cardapio.json");
-        if (!resposta.ok) throw new Error("Erro ao carregar o cardápio");
-        
-        itensCardapio = await resposta.json();
-        renderizarItens(itensCardapio);
-    } catch (error) {
-        console.error("Erro:", error);
-        listaItensContainer.innerHTML = "<p>Não foi possível carregar o cardápio no momento.</p>";
-    }
-}
+console.log("JavaScript do cardápio carregado!");
 
-function renderizarItens(lista) {
-    listaItensContainer.innerHTML = "";
+function mostrarProdutos(produtos) {
 
-    if (lista.length === 0) {
-        listaItensContainer.innerHTML = "<p>Nenhum item encontrado.</p>";
+    ListaItens.innerHTML = ""
+
+    if (produtos.length === 0) {
+
+        ListaItens.innerHTML = `
+            <div class="nenhumProduto">
+                <h3>Nenhum produto encontrado</h3>
+                <p>Não encontramos produtos para os filtros selecionados.</p>
+            </div>
+        `;
+
         return;
     }
 
-    lista.forEach(item => {
+
+    produtos.forEach(item => {
         const card = document.createElement("div");
         card.classList.add("card");
-        const preco = item.preco.toFixed(2);
 
         card.innerHTML = `
-            <img src="${item.img}" alt="${item.titulo}">
-            <h3>${item.titulo}</h3>
-            <p>${item.desc}</p>
-            <span class="preco">R$ ${preco}</span>
-            <div class="card-acoes">
-                <a href="detalhes.html?id=${item.id}">
-                    <button class="btn-detalhes">Ver detalhes</button>
-                </a>
-                <button class="btn-carrinho" onclick="adicionarAoCarrinho(${JSON.stringify(item).replace(/"/g, '&quot;')})">
-                    Adicionar
-                </button>
+            <div class="Card">
+                <div class="cardImg">  
+                    <img src="${item.img}" alt="${item.titulo}">  
+                </div>  
+
+                <div class="cardinfo">  
+                    <h3>${item.titulo}</h3>  
+                    <p>${item.desc}</p>  
+                    <span class="preco">R$ ${item.preco.toFixed(2)}</span>  
+                
+                    <div class="cardBotoes">  
+                        <a href="detalhes.html?id=${item.id}">  
+                            <button class="btndetalhes">
+                                Ver detalhes
+                            </button>  
+                        </a>  
+
+                        <button class="btncarrinho">
+                            Adicionar  
+                        </button>  
+                    </div>  
+                </div>
             </div>
         `;
-        listaItensContainer.appendChild(card);
-    });
+        
+        ListaItens.appendChild(card);
+    })
 }
 
-// Função global para adicionar ao carrinho
-window.adicionarAoCarrinho = function(produto) {
-    const nome = adicionarCarrinho(produto); 
-    alert(`${nome} adicionado ao carrinho!`);
-};
+fetch("../data/cardapio.json")
+    .then(resposta => {
+        return resposta.json();
+    })
+    .then(produtos => {
 
-// Busca
-if (buscaInput) {
-    buscaInput.addEventListener("input", function() {
-        const texto = buscaInput.value.toLowerCase();
-        const filtrados = itensCardapio.filter(item => 
-            item.titulo.toLowerCase().includes(texto) || 
-            item.desc.toLowerCase().includes(texto)
-        );
-        renderizarItens(filtrados);
-    });
-}
+        produtosCardapio = produtos;
+        produtosOriginais = [...produtos]
 
-// Filtro por categoria
-botoesCategoria.forEach(botao => {
-    botao.addEventListener("click", () => {
-        const categoria = botao.dataset.categoria;
-
-        if (categoria === "todos") {
-            renderizarItens(itensCardapio);
-        } else {
-            const filtrados = itensCardapio.filter(item =>
-                item.categoria === categoria
-            );
-            renderizarItens(filtrados);
-        }
-    });
+        mostrarProdutos(produtosCardapio);
 });
 
-carregarCardapio();
+function aplicarFiltro() {
+
+    const tipoSelecionado = filtroTipo.value;
+    const CategoriaSelecionado = filtroCategoria.value;
+    const OrdemSelecionado = ordenacao.value;
+
+    let resultado = [...produtosCardapio];
+
+    if (tipoSelecionado !== "") {
+
+        resultado = resultado.filter(item => {
+            return item.tipo === tipoSelecionado;
+        });
+    }
+
+    if (CategoriaSelecionado !== "") {
+
+        resultado = resultado.filter(item => {
+            return item.categoria === CategoriaSelecionado;
+        })
+    }
+
+    if (OrdemSelecionado !== "menor-preco") {
+
+        resultado.sort((a, b) => {
+            return a.preco - b.preco;
+        });
+    }
+
+    if (OrdemSelecionado === "maior-preco") {
+
+        resultado.sort((a, b) => {
+
+            return b.preco - a.preco;
+
+        });
+
+    }
+
+    if (OrdemSelecionado === "az") {
+
+        resultado.sort((a, b) => {
+
+            return a.titulo.localeCompare(b.titulo);
+
+        });
+
+    }
+
+    if (OrdemSelecionado === "za") {
+
+        resultado.sort((a, b) => {
+
+            return b.titulo.localeCompare(a.titulo);
+
+        });
+
+    }
+
+    mostrarProdutos(resultado);
+
+}
+
+filtroTipo.addEventListener("change", function () {
+
+    aplicarFiltro();
+
+});
+
+filtroCategoria.addEventListener("change", function () {
+
+    aplicarFiltro();
+
+});
+
+ordenacao.addEventListener("change", function () {
+
+    aplicarFiltro();
+
+});
+
+BuscarItens.addEventListener("input", function () {
+
+    aplicarFiltro();
+
+});

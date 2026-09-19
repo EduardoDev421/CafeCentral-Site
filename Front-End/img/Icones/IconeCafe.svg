@@ -1,0 +1,38 @@
+<svg width="70" height="70" viewBox="0 0 70 70"
+     fill="none" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- Vapor -->
+    <path d="M27 25C27 21 30 21 30 17"
+          stroke="#D99545"
+          stroke-width="2"
+          stroke-linecap="round"/>
+
+    <path d="M35 25C35 21 38 21 38 17"
+          stroke="#D99545"
+          stroke-width="2"
+          stroke-linecap="round"/>
+
+    <path d="M43 25C43 21 46 21 46 17"
+          stroke="#D99545"
+          stroke-width="2"
+          stroke-linecap="round"/>
+
+    <!-- Xícara -->
+    <path d="M21 29H44V36C44 43 39 48 33 48H32C26 48 21 43 21 36V29Z"
+          stroke="#D99545"
+          stroke-width="2"
+          stroke-linejoin="round"/>
+
+    <!-- Alça -->
+    <path d="M44 32H48C51 32 52 34 52 37C52 41 49 43 44 43"
+          stroke="#D99545"
+          stroke-width="2"
+          stroke-linecap="round"/>
+
+    <!-- Base -->
+    <path d="M19 50H47"
+          stroke="#D99545"
+          stroke-width="2"
+          stroke-linecap="round"/>
+
+</svg>

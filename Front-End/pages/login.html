@@ -1,53 +1,117 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Login - Café Central</title>
-        <link rel="stylesheet" href="../css/style.css">
-        <link rel="stylesheet" href="../css/auth.css">
-    </head>
-    <body>
-        <header class="topo">
-            <div class="logo">
-                <a href="../index.html">
-                    <img src="../img/cafe_central_logo_classic.png" width="120" height="120" style="display: block; margin: 0 auto" alt="Logo Café Central">
-                </a>
-            </div>
-            <nav class="menu">
-                <a href="../index.html">Início</a>
-                <a href="../pages/sobre.html">Sobre</a>
-                <a href="../pages/cardapio.html">Cardápio</a>
-                <a href="../pages/contato.html">Contato</a>
-            </nav>
-        </header>
 
-        <main class="auth-container">
-            <div class="auth-box">
-                <h1>Login</h1>
-                <form id="formLogin">
-                    <div class="campo">
-                        <label for="emailLogin">E-mail:</label>
-                        <input type="email" id="emailLogin" required placeholder="Digite seu e-mail">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Café Central</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/Cadastro.css">
+</head>
+
+<body>
+    <header class="topo">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../img/cafe_central_logo_classic.png" width="120" height="120"
+                    style="display: block; margin: 0 auto" alt="Logo Café Central">
+            </a>
+        </div>
+        <nav class="menu">
+            <a href="../index.html">Início</a>
+            <a href="../pages/SobreNós.html">Sobre</a>
+            <a href="../pages/cardapio.html">Cardápio</a>
+            <a href="../pages/contato.html">Contato</a>
+        </nav>
+    </header>
+    <main class="BackGroundLogin">
+        <div class="ContainerLogin">
+            <div class="FundoContainer">
+                <div class="introLogin">
+                    <div class="introLogo">
+                        <img src="../img/cafe_central_logo_classic.png" alt="Logo Café Central">
                     </div>
-                    <div class="campo">
-                        <label for="senhaLogin">Senha:</label>
-                        <input type="password" id="senhaLogin" required placeholder="Digite sua senha">
+                    <h2>
+                        Que bom te ver<br>
+                        <span>novamente!</span>
+                    </h2>
+
+                    <div class="separadorMenor"></div>
+
+                    <p>
+                        Acesse sua conta e continue<br>
+                        vivendo a melhor experiência<br>
+                        em cada xícara.
+                    </p>
+                </div>
+
+                <div class="FormularioLogin">
+                    <h1>LOGIN</h1>
+                    <p class="subtituloLogin">
+                        Entre na sua conta para continuar<br>
+                        acessando nossos serviços.
+                    </p>
+
+                    <form class="FormLogin">
+                        <label for="email">E-mail:</label>
+
+                        <div class="inputBox">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="5" width="18" height="14" rx="2">
+                                </rect>
+                                <path d="m4 7 8 6 8-6"></path>
+                            </svg>
+
+                            <input id="email" type="email" placeholder="Digite seu e-mail" required>
+                        </div>
+
+                        <label for="senha">Senha:</label>
+
+                        <div class="inputBox">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="5" y="10" width="14" height="10" rx="2">
+                                </rect>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                            </svg>
+
+                            <input id="senha" type="password" placeholder="Digite sua senha" required>
+                        </div>
+
+                        <button type="submit" class="BtnEntrar">Entrar</button>
+                    </form>
+                    <div class="ou">
+                        <span></span>
+                        <p>ou</p>
+                        <span></span>
+
                     </div>
-                    <button type="submit" class="btn-auth">Entrar</button>
-                </form>
-                <p id="mensagemLogin">
-                    
-                </p>
-                <p>Não tem uma conta? <a href="../pages/cadastro.html">Cadastre-se aqui</a></p>
+
+                    <button type="button" class="BtnGoogle">
+                        <span class="GoogleIcon">
+                            G
+                        </span>
+                        
+                        Entrar com o Google</button>
+                    <p>
+                        <a href="../pages/Cadastro.html"></a>
+                            Não tem uma conta?
+                            <span>Faça seu cadastro</span>
+                        </a>
+                    </p>
+                </div>
             </div>
-        </main>
+        </div>
+    </main>
+    <footer class="rodape">
+        <p>® 2026 Café Central. Todos os Direitos Reservados</p>
+        <p><a href="../pages/contato.html">Entre em Contato</a></p>
+    </footer>
 
-        <footer class="rodape">
-            <p>&reg; 2026 Café Central. Todos os Direitos Reservados</p>
-            <p><a href="../pages/contato.html">Entre em Contato</a></p>
-        </footer>
+    <script src="../js/auth.js"></script>
+</body>
 
-        <script src="../js/auth.js"></script>
-    </body>
 </html>

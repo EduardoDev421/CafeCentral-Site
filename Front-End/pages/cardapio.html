@@ -1,75 +1,91 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Cardápio - Café Central</title>
-        <link rel="stylesheet" href="../css/style.css">
-        <link rel="stylesheet" href="../css/cardapio.css">
-    </head>
-    <body>
-        <header class="topo">
-            <div class="logo">
-                <a href="../index.html">
-                    <img src="../img/cafe_central_logo_classic.png" width="120" height="120" style="display: block; margin: 0 auto" alt="Logo Café Central">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio - Café Central</title>
+    <link rel="stylesheet" href="../css/Cardapio.css">
+</head>
+
+<body>
+    <header class="topo">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../img/cafe_central_logo_classic.png" width="120" height="120"
+                    style="display: block; margin: 0 auto" alt="Logo Café Central">
+            </a>
+
+            <div class="icones">
+                <a href="login.html">
+                    <img class="iconeLogin" src="../img/Icones/IconeLogin.svg" alt="Icone Login">
                 </a>
+                <a href="carrinho.html">
+                    <img class="iconeComprar" src="../img/Icones/IconeCarrinho.svg" alt="Icone Compras">
+                </a>
+            </div>
+        </div>
+        <nav class="menu">
+            <a href="../index.html">Início</a>
+            <a href="../pages/SobreNós.html">Sobre</a>
+            <a href="../pages/cardapio.html" class="ativo">Cardápio</a>
+            <a href="../pages/contato.html">Contato</a>
+        </nav>
+    </header>
 
-                <div class="icones">
-                    <a href="login.html">
-                        <img  class="iconeLogin" src="../img/Icones/IconeLogin.svg" alt="Icone Login">
-                    </a>
-                    <a href="carrinho.html">
-                        <img class="iconeComprar" src="../img/Icones/IconeCarrinho.svg" alt="Icone Compras">
-                    </a>
+    <main class="cardapio">
+        <div class="CardapioText">
+            <h1>Nosso Cardápio</h1>
+            <div class="divisor">
+                <span></span>
+            </div>
+            <p>Cafés especiais, bebidas artesanais e lanches feitos com ingredientes selecionados. <br>
+                Tudo para tornar seu momento ainda mais especial.
+            </p>
+        </div>
+        <div class="CardapioInicio">
+            <div class="procura">
+                <div class="busca">
+                    <input type="text" id="BuscarItens" placeholder="Buscar no cardápio...">
                 </div>
+
+                <select id="filtroTipo" class="filtro">
+                    <option value="">Todos os produtos</option>
+                    <option value="cafe">Cafés</option>
+                    <option value="bebida">Bebidas</option>
+                    <option value="lanche">Lanches</option>
+                    <option value="sobremesa">Sobremesas</option>
+                </select>
+
+                <select id="filtroCategoria" class="filtro">
+                    <option value="">Todas as categorias</option>
+                    <option value="quente">Quentes</option>
+                    <option value="gelado">Gelados</option>
+                    <option value="doce">Doces</option>
+                    <option value="salgado">Salgados</option>
+                </select>
+
+                <select id="ordenacao" class="filtro">
+                    <option value="">Ordenar por</option>
+                    <option value="menor-preco">Menor preço</option>
+                    <option value="maior-preco">Maior preço</option>
+                    <option value="az">Nome: A-Z</option>
+                    <option value="za">Nome: Z-A</option>
+                </select>
             </div>
-            <nav class="menu">
-                <a href="../index.html">Início</a>
-                <a href="../pages/sobre.html">Sobre</a>
-                <a href="../pages/cardapio.html" class="ativo">Cardápio</a>
-                <a href="../pages/contato.html">Contato</a>
-            </nav>
-        </header>
 
-            <main class="conteudo-cardapio">
-                
-            <h1 class="cardapio-titulo">
-                Nosso Cardápio
-            </h1>
+            <section id="ListaItens" class="listaProdutos">
+                <!-- Produtos -->
+            </section>
+        </div>
+    </main>
 
-            <div class="busca-container">
-                <input
-                    type="text"
-                    id="BuscarItens"
-                    placeholder="O que você deseja hoje?">
-            </div>
-                <aside class="Botoes-categoria">
+    <footer class="rodape">
+        <p>&reg; 2026 Café Central. Todos os Direitos Reservados</p>
+        <p><a href="../pages/contato.html">Entre em Contato</a></p>
+    </footer>
 
-                    <button class="btnCategoria" data-categoria="cafes">
-                        ☕ Cafés Especiais
-                    </button>
+    <script type="module" src="../js/cardapio.js"></script>
+</body>
 
-                    <button class="btnCategoria" data-categoria="doces">
-                        🍰 Doces e Sobremesas
-                    </button>
-
-                    <button class="btnCategoria" data-categoria="salgados">
-                        🥖 Salgados e Lanches
-                    </button>
-
-                </aside>
-
-                <section id="ListaItens" class="lista-itens">
-                    <!-- Produtos -->
-                </section>
-
-            </main>
-
-        <footer class="rodape">
-            <p>&reg; 2026 Café Central. Todos os Direitos Reservados</p>
-            <p><a href="../pages/contato.html">Entre em Contato</a></p>
-        </footer>
-
-        <script type="module" src="../js/cardapio.js"></script>
-    </body>
 </html>

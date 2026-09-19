@@ -1,242 +1,182 @@
-    /* 
-    ===============================================
-    1 PARTE - CONFIGURAR O SERVIDOR
-    ===============================================
-    */
-    // Importar as credenciais do banco
-    require("dotenv").config();
+/* 
+===============================================
+1 PARTE - CONFIGURAR O SERVIDOR
+===============================================
+*/
+require("dotenv").config();
+const express = require("express");
+const cors = require("cors");
+const session = require("express-session");
+const bcrypt = require("bcryptjs");
+const pool = require("./db.js");
 
-    // 1. Importar o Express - ele cria e gerencia o servidor
-    const express = require("express");
+const app = express();
 
-    // 2. Importar o CORS - permite que o navegador "converse" com o servidor
-    const cors = require("cors");
+const listOrigins = [
+    "http://localhost:5500",
+    "http://127.0.0.1:5500",
+    "http://localhost:5501",
+    "http://127.0.0.1:5501",
+    "https://EduardoDev421.github.io"
+];
 
-    // 3. Importa o session  que permite gerenciar sessões de usuario
-    const session = require("express-session");
+app.use(cors({
+    origin: listOrigins,
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
 
-    // 4. Importa o bcryptjs - para criptografia e compara senhas
-    const bcrypt = require("bcryptjs");
+app.use(express.json());
 
-    // 5. Importa a conexão com o banco de dados
-    const pool = require("./db.js");
-
-    // 6. Cria o servidor (como ligar um pc por ex)
-    const app = express();
-
-    // 7. Cria uma lista de instância de conexões
-    const listOrigins = [
-        "http://localhost:5500",
-        "http://127.0.0.1:5500",
-        "http://localhost:5501",
-        "http://127.0.0.1:5501",
-        "https://EduardoDev421.github.io"
-    ];
-
-    // 8. Ativa o CORS - libera a comunicação entre front-end e back-end
-    app.use(cors({
-        origin:listOrigins, // só aceita requisições dessas origens
-        credentials:true, // permite o envio de cookies entre domínios
-        methods: ['GET', 'POST', 'PUT', 'DELETE','OPTIONS'], 
-            // métodos permitidos
-        allowedHeaders: ["Content-Type","Authorization"] //cabeçalhos aceitos
-    }));
-
-    // 9. Ativa o leitor de JSON - permite entender os dados recebidos
-    // Sem isso, o servidor não consegue ler o que o formulário envia
-    app.use(express.json());
-
-    //10. Configuração de Sessão (do navegador)
-    const sessionConfig = {
-        secret: process.env.SESSION_SECRET,     
-            // chave secreta para assinar o cookie
-        resave: false, 
-            // não salva a sessões se não houver mudança
-        saveUninitialized: false, 
-            // não cria sessão para usuários não logados
-        name: "cafecentral-1-site.sid", 
-            // nome personalizado do cookie da sessão
-        cookie: {
-            httpOnly : true, // bloqueia o acesso via JavaScript
-            maxAge: 1000 * 60 * 60 // sessão expira em 1 hora (em mil)
-        }
+const sessionConfig = {
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    name: "cafecentral-1-site.sid",
+    cookie: {
+        httpOnly: true,
+        maxAge: 1000 * 60 * 60
     }
+}
 
-    // 11. Separa o ambiente de teste(localhost) do de produção(Render)
-    if(process.env.NODE_ENV == "production"){ // ambiente de produção
-        app.set("trust proxy",1), // confia no proxy do Render
-        sessionConfig.cookie.sameSite = "none", // necessário para os cookies 
-        sessionConfig.cookie.secure = true // cookie só trafega em https
+if (process.env.NODE_ENV == "production") {
+    app.set("trust proxy", 1),
+    sessionConfig.cookie.sameSite = "none",
+    sessionConfig.cookie.secure = true
+} else {
+    sessionConfig.cookie.sameSite = "lax",
+    sessionConfig.cookie.secure = false
+}
 
-    } else{ // ambiente de desenvolvimento(teste)
-        sessionConfig.cookie.sameSite="lax", // funciona em locahost sem HTTPS
-        sessionConfig.cookie.secure = false // permite cookie sem HTTPS local
-    }
+app.use(session(sessionConfig))
 
-    app.use(session(sessionConfig)) // configura a sessão no servidor
+/* 
+===============================================
+2 PARTE - CRIAR ROTA E INICIAR
+===============================================
+*/
+app.post("/mensagem", async (req, res) => {
+    console.log("=== Dados recebidos do frontend ==="); // 👀 DEBUG
+    console.log(req.body);                                // 👀 DEBUG
+    console.log("===================================");   // 👀 DEBUG
 
-    /* 
-    ===============================================
-    2 PARTE - CRIAR ROTA E INICIAR
-    ===============================================
-    */
-    // 1. Define a rota POST "/mensagem"
-    // Quando o formulário enviar os dados para /mensagem, essa função roda
-    app.post("/mensagem", async (req,res) => {
-        try{
-        //7. req.body contém os dados enviados pelo formulário
-            //(nome,email, mensagem)
+    try {
         const nome = req.body.nome;
         const email = req.body.email;
+        const assunto = req.body.assunto;
         const mensagem = req.body.mensagem;
 
-        if(!nome || !email || !mensagem){
-            return res.status(400).json({mensagem: "Preencher todos os campos"});
+        if (!nome || !email || !assunto || !mensagem) {
+            console.log("Campo(s) vazio(s):", { nome, email, assunto, mensagem }); // 👀 DEBUG
+            return res.status(400).json({ mensagem: "Preencher todos os campos" });
         }
 
-        // 9 - faz o comando SQL de insercao
-        await pool.execute("INSERT INTO tb_mensagem(nome_mensagem,email_mensagem,mensagemText_mensagem) VALUES(?,?,?)",
-                [nome,email,mensagem]);
+        await pool.execute(
+            "INSERT INTO tb_mensagem(nome_mensagem, email_mensagem, assunto_mensagem, mensagemText_mensagem) VALUES(?,?,?,?)",
+            [nome, email, assunto, mensagem]
+        );
 
-        // 10 - O servidor envia uma mensagem de volta no formato JSON
-        res.status(201).json({
-            mensagem: "Mensagem enviada com sucesso"
-        });
+        res.status(201).json({ mensagem: "Mensagem enviada com sucesso" });
 
-        } catch(erro){
+    } catch (erro) {
+        console.error(erro);
+        return res.status(500).json({ mensagem: "Erro interno no servidor"});
+    }
+});
 
-            console.error(erro);
-            return res.status(500).json({
-                 mensagem: "Erro interno no servidor" 
-            });
+app.post("/cadastro", async (req, res) => {
+    try {
+        const { nome, email, senha } = req.body
+
+        if (!nome || !email || !senha) {
+            return res.status(400).json({ erro: "Preencha todos os campos" });
         }
-    });
 
-    // 2. Define a rota POST "/cadastro"
-    // aponta para cadastro.html
-    app.post("/cadastro", async (req,res) => {
-        try{
-            //const nome = req.body.nome
-            //const email = req.body.email
-            //const senha = req.body.senha
+        const [rows] = await pool.execute(
+            "SELECT id_usuario FROM tb_Usuarios WHERE email_usuario=?", [email]
+        );
 
-            const {nome,email,senha} = req.body // forma desestruturada
-
-            if(!nome || !email || !senha ){
-                return res.status(400).json({erro:"Preencha todos os campos"});
-            }
-
-            // Crio um array[rows] e guardo dentro o resultado do select
-            // Por isso (adicione o _usuario):
-            const [rows] = await pool.execute( 
-                "SELECT id_usuario FROM tb_Usuarios WHERE email_usuario=?",[email] 
-            );
-
-            if(rows.length > 0){
-                return res.status(409).json({erro: "E-mail já cadastrado"});
-            };
-            
-            // criptografa a senha e guarda dentro da variável
-            const senhaHash = await bcrypt.hash(senha,10);   
-                //gera o hash da senha com custo 10(mais seguro)
-
-            // Inserir os dados no banco de dados
-            await pool.execute( // executa o INSERT no banco
-                "INSERT INTO tb_Usuarios(nome_usuario, email_usuario, senha_usuario) VALUES(?,?,?)",
-                            [nome,email,senhaHash] // substitui os ? pelos valores reais
-            );
-            // retorna 201 (criado com sucesso)
-            res.status(201).json({mensagem:" Cadastro realizado com sucesso!"});
-            
-        } catch(error){
-            // retorna 500 se o servidor não conseguir cadastrar
-            console.error(error); // aparece no terminal pro dev
-            res.status(500).json({
-                erro: "Erro ao cadastrar usuário"
-            })
-        }
-    });
-
-    // 3. Define a rota POST "/login"
-    // aponta para login.html
-    app.post("/login", async (req,res) => {
-        try{
-            //const email = req.body.email
-            //const senha = req.body.senha
-
-            const {email,senha} = req.body; // forma desestruturada
-
-            if(!email || !senha ){
-                return res.status(400).json({error:"Preencha todos os campos"});
-            };
-
-            // Crio um array[rows] e guardo dentro o resultado do select
-            // ... após o seu SELECT
-            const [rows] = await pool.execute( 
-                "SELECT * FROM tb_Usuarios WHERE email_usuario=?",[email] 
-            );
-
-            if(rows.length === 0){
-                return res.status(401).json({erro: "Usuário não encontrado"});
-            }
-
-            const usuario = rows[0];
-
-            // Se o log acima mostrar que o campo está vazio ou não existe, o erro está aqui:
-            if (!usuario.senha_usuario) {
-                return res.status(500).json({erro: "Erro interno: A coluna de senha não foi carregada."});
-            }
-
-            const senhaCorreta = await bcrypt.compare(senha, usuario.senha_usuario);
-
-            if(!senhaCorreta){
-                // senha hash for diferente da senha digitada
-                return res.status(401).json({error: "Senha inválida"});
-                // 401 - acesso não autorizado
-            };
-
-            req.session.usuario = {
-                // cria a sessão no servidor com os dados do usuário
-                id: usuario.id_usuario, // ID interno do usuário
-                nome: usuario.nome_usuario, // nome para exibir na interface
-                email: usuario.email_usuario // email para referência futura
-            };
-
-            res.json({mensagem:"Login realizado com sucesso!"});
-            // status=200
-        } catch(error){
-            // retorna 500 se o servidor não conseguir cadastrar
-            console.error(error); // aparece no terminal pro dev
-            res.status(500).json({error: "Erro ao fazer login"})
+        if (rows.length > 0) {
+            return res.status(409).json({ erro: "E-mail já cadastrado" });
         };
-    });
 
-    // 4. Define a rota get "/me" - verificar sessão
-    app.get("/me", (req, res) => {
-        if(!req.session.usuario){ // se não há sessão salva
-            return res.status(401).json({logado:false});
-            // avisa que não está logado
+        const senhaHash = await bcrypt.hash(senha, 10);
+
+        await pool.execute(
+            "INSERT INTO tb_Usuarios(nome_usuario, email_usuario, senha_usuario) VALUES(?,?,?)",
+            [nome, email, senhaHash]
+        );
+
+        res.status(201).json({ mensagem: "Cadastro realizado com sucesso!" });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            erro: "Erro ao cadastrar usuário"
+        })
+    }
+});
+
+app.post("/login", async (req, res) => {
+    try {
+        const { email, senha } = req.body;
+
+        if (!email || !senha) {
+            return res.status(400).json({ error: "Preencha todos os campos" });
+        };
+
+        const [rows] = await pool.execute(
+            "SELECT * FROM tb_Usuarios WHERE email_usuario=?", [email]
+        );
+
+        if (rows.length === 0) {
+            return res.status(401).json({ erro: "Usuário não encontrado" });
         }
 
-        res.json({
-            logado:true, // confirma que está logado
-            usuario: req.session.usuario 
-                // devolve os dados do usuário (nome,email,id)
-        })
+        const usuario = rows[0];
+
+        if (!usuario.senha_usuario) {
+            return res.status(500).json({ erro: "Erro interno: A coluna de senha não foi carregada." });
+        }
+
+        const senhaCorreta = await bcrypt.compare(senha, usuario.senha_usuario);
+
+        if (!senhaCorreta) {
+            return res.status(401).json({ error: "Senha inválida" });
+        };
+
+        req.session.usuario = {
+            id: usuario.id_usuario,
+            nome: usuario.nome_usuario,
+            email: usuario.email_usuario
+        };
+
+        res.json({ mensagem: "Login realizado com sucesso!" });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Erro ao fazer login" })
+    };
+});
+
+app.get("/me", (req, res) => {
+    if (!req.session.usuario) {
+        return res.status(401).json({ logado: false });
+    }
+
+    res.json({
+        logado: true,
+        usuario: req.session.usuario
+    })
+});
+
+app.post("/logout", (req, res) => {
+    req.session.destroy(() => {
+        res.clearCookie("cafecentral.sid")
+        res.json({ mensagem: "Logout realizado" });
     });
+});
 
-    // 5. Define a rota post "/logout" - encerrar sessão
-    app.post("/logout", (req, res) => {
-        req.session.destroy(() => {
-            res.clearCookie("cafecentral.sid")
-            res.json({mensagem: "Logout realizado"});
-        });
-    });
-
-
-
-    // 9. Inicia o Servidor na PORTA 3000
-    // Depois, o servidor fica "ouvindo" por novas mensagens
-    app.listen(3000, () => {
-        console.log("Servidor rodando em http://localhost:3000");
-    });
+app.listen(3000, () => {
+    console.log("Servidor rodando em http://localhost:3000");
+});
