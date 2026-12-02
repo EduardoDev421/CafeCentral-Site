@@ -1,155 +1,175 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Contato - Café Central</title>
-        <link rel="stylesheet" href="../css/contato.css">
-    </head>
-    <body>
-        <header class="topo">
-            <div class="logo">
-                <a href="../index.html">
-                    <img src="../img/cafe_central_logo_classic.png" width="120" height="120" style="display: block; margin: 0 auto" alt="Logo Café Central">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fale com a Café Central: telefone, e-mail, endereço, horário de funcionamento e formulário de contato.">
+    <title>Contato - Café Central</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/contato.css">
+</head>
+<body>
+    <header class="topo">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../img/cafe_central_logo_classic.png" alt="Café Central - página inicial">
+            </a>
+
+            <div class="icones">
+                <a href="login.html" aria-label="Entrar">
+                    <img src="../img/Icones/IconeLogin.svg" alt="">
                 </a>
-
-                <div class="icones">
-                    <a href="login.html">
-                        <img  class="iconeLogin" src="../img/Icones/IconeLogin.svg" alt="Icone Login">
-                    </a>
-                    <a href="carrinho.html">
-                        <img class="iconeComprar" src="../img/Icones/IconeCarrinho.svg" alt="Icone Compras">
-                    </a>
-                </div>
+                <a href="Carrinho.html" aria-label="Carrinho de compras">
+                    <img src="../img/Icones/IconeCarrinho.svg" alt="">
+                </a>
             </div>
-            <nav class="menu">
-                <a href="../index.html">Início</a>
-                <a href="../pages/SobreNós.html">Sobre</a>
-                <a href="../pages/cardapio.html">Cardápio</a>
-                <a href="../pages/contato.html" class="ativo">Contato</a>
-                
-            </nav>
-        </header>
+        </div>
 
-        <main class="contato">
-        
-            <div class="contatoInicio">
-                <div class="contatoOverlay"></div>
-                <div class="contatoTexto">
-                    <h4>CONTATO</h4>
-                    <h1>Fale conosco!</h1>
-                    <div class="divisor"><span></span></div>
-                    <p>Tem alguma dúvida, sugestão ou quer <br>
-                        fazer uma parceria? Estamos aqui para<br>
-                        te ouvir.
-                    </p>
-                </div>
+        <nav class="menu" aria-label="Principal">
+            <a href="../index.html">Início</a>
+            <a href="SobreNós.html">Sobre</a>
+            <a href="cardapio.html">Cardápio</a>
+            <a href="contato.html" class="ativo" aria-current="page">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contatoInicio">
+            <div class="contatoTexto">
+                <p class="rotulo">Fale conosco</p>
+                <h1>Estamos aqui<br>para te <span>atender!</span></h1>
+                <p class="descricao">
+                    Tem alguma dúvida, sugestão ou quer fazer um pedido? Entre em contato com a nossa equipe.
+                </p>
             </div>
-            <div class="contatos">
-                <div class="contatoInfo">
-                    <h2>OUTROS CANAIS DE ATENDIMENTO</h2>
-                    <div class="contatoCard">
-                        <div class="ContatoCards">
-                            <div class="ContatoIcone">
-                                <img src="../img/Icones/IconeTelefone.svg" alt="Ícone de Telefone">
-                            </div>
+        </section>
+
+        <section class="contatos">
+            <article class="cartao">
+                <div class="cartaoTitulo">
+                    <img src="../img/Icones/IconeXicara.svg" alt="">
+                    <div>
+                        <h2>Nossos Contatos</h2>
+                        <p>Fale conosco através de nossos canais:</p>
+                    </div>
+                </div>
+
+                <div class="infoCorpo">
+                    <ul class="canais">
+                        <li class="canal">
+                            <span class="canalIcone"><img src="../img/Icones/IconeTelefone.svg" alt=""></span>
                             <div>
                                 <h3>Telefone</h3>
-                                <h4>(11) 1234-5678</h4>
-                                <p>Atendimento de segunda a sexta, das 8h ás 18h</p>
+                                <a href="tel:+556112345678">(61) 1234-5678</a>
                             </div>
-                        </div>
-                        <div class="ContatoCards">
-                            <div class="ContatoIcone">
-                                <img src="../img/Icones/IconeEmail.svg">
-                            </div>
+                        </li>
+                        <li class="canal">
+                            <span class="canalIcone"><img src="../img/Icones/IconeEmail.svg" alt=""></span>
                             <div>
                                 <h3>E-mail</h3>
-                                <h4>contato@cafécentral.com.br</h4>
-                                <p>Resposta em até 24h</p>
+                                <a href="mailto:contato@cafe-central.com.br">contato@cafe-central.com.br</a>
                             </div>
-                        </div>
-                        <div class="ContatoCards">
-                            <div class="ContatoIcone">
-                                <img src="../img/Icones/IconeLocal.svg">
-                            </div>
+                        </li>
+                        <li class="canal">
+                            <span class="canalIcone"><img src="../img/Icones/IconeLocal.svg" alt=""></span>
                             <div>
                                 <h3>Endereço</h3>
-                                <h4>Rua do Café, 123 - São Paulo/SP</h4>
-                                <p>CEP: 01310-100</p>
+                                <address>Rua Central, 123 - Brasília/DF</address>
                             </div>
-                        </div>
-                        <div class="ContatoCards">
-                            <div class="ContatoIcone">
-                                <img src="../img/Icones/IconeHora.svg">
-                            </div>  
-                            <div>                          
+                        </li>
+                        <li class="canal">
+                            <span class="canalIcone"><img src="../img/Icones/IconeHora.svg" alt=""></span>
+                            <div>
                                 <h3>Horário de Funcionamento</h3>
-                                <p>Segunda a Sexta: 8h às 20h</p>
-                                <p>Sábado e Domingo: 9h às 18h</p>
+                                <p>Segunda a Sábado: 8h às 22h</p>
                             </div>
-                        </div>
-                    </div>
-                    <div class="ContatoIcones">
-                        <a href="">
-                            <img src="../img/Icones/IconeInstagram.svg">
-                        </a>
-                        <a href="">
-                            <img src="../img/Icones/IconeFacebook.svg">
-                        </a>
-                        <a href="">
-                            <img src="../img/Icones/IconeWhattsap.svg">
-                        </a>
-                    </div>         
+                        </li>
+                    </ul>
+
+                    <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Central+123+Bras%C3%ADlia+DF" target="_blank" rel="noopener">
+                        <img src="../img/Icones/IconeMapa.svg" alt="Mapa com a localização da Café Central">
+                        <span class="mapaRotulo">Café Central</span>
+                        <span class="mapaBotao">Ver no Google Maps</span>
+                    </a>
                 </div>
-                <div class="formContato">
-                    <h2>ENVIE SUA MENSAGEM</h2>
-                    <form id="formContato" class="formCampos">
-                        <div class="CamposNE">
-                            <div class="campoNE">
-                                <label for="nome">Nome Completo</label>
-                                <input type="text" id="nome" name="nome" required placeholder="Digite seu Nome">
-                            </div>
-                            <div class="campoNE">
-                                <label for="email">Email</label>
-                                <input type="email" id="email" name="email" required placeholder="Digite seu Email">
-                            </div>
-                        </div>
-                        
-                        <div class="campo">
-                            <label for="assunto">Assunto</label>
-                                <select id="assunto" name="assunto" required>
-                                    <option value="" disabled selected>Qual o assunto da sua mensagem?</option>
-                                    <option value="duvida">Dúvida</option>
-                                    <option value="sugestao">Sugestão</option>
-                                    <option value="parceria">Parceria</option>
-                                    <option value="reclamacao">Reclamação</option>
-                                    <option value="outro">Outro</option>
-                                </select>
-                        </div>
 
-                        <div class="campo">
-                            <label for="mensagem">Mensagem</label>
-                            <div class="mensagemWrapper">
-                                <textarea id="mensagem" name="mensagem" rows="5" maxlength="500" required placeholder="Escreva sua mensagem aqui..."></textarea>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="btnEnviar">Enviar Mensagem</button>
-                    </form>
-                    <div class="seguranca">
-                        <img src="../img/Icones/iconeSeguranca.svg" alt="Ícone de Segurança">
-                        <p>Seus dados estão seguros. Não compartilhamos suas informações.</p>
+                <div class="redes">
+                    <p>Siga-nos nas redes sociais:</p>
+                    <ul>
+                        <li><a href="#" aria-label="Instagram"><img src="../img/Icones/IconeInstagram.svg" alt=""></a></li>
+                        <li><a href="#" aria-label="Facebook"><img src="../img/Icones/IconeFacebook.svg" alt=""></a></li>
+                        <li><a href="#" aria-label="WhatsApp"><img src="../img/Icones/IconeWhattsap.svg" alt=""></a></li>
+                    </ul>
+                </div>
+            </article>
+            <article class="cartao">
+                <div class="cartaoTitulo">
+                    <img src="../img/Icones/IconeEnviar.svg" alt="">
+                    <div>
+                        <h2>Envie uma Mensagem</h2>
+                        <p>Preencha o formulário abaixo e retornaremos o mais breve possível.</p>
                     </div>
                 </div>
-            </div>
-        </main>
 
-        <footer class="rodape">
-            <p>&reg; 2026 Café Central. Todos os Direitos Reservados</p>
-            <p><a href="contato.html">Entre em Contato</a></p>
-        </footer>
+                <form id="formContato" class="formCampos">
+                    <div class="camposLinha">
+                        <div class="campo">
+                            <label for="nome" class="somenteLeitor">Nome completo</label>
+                            <input type="text" id="nome" name="nome" placeholder="Nome" autocomplete="name" required>
+                        </div>
+                        <div class="campo">
+                            <label for="email" class="somenteLeitor">E-mail</label>
+                            <input type="email" id="email" name="email" placeholder="E-mail" autocomplete="email" required>
+                        </div>
+                    </div>
 
-        <script src="../js/contato.js"></script>
-    </body>
+                    <div class="campo">
+                        <label for="assunto" class="somenteLeitor">Assunto</label>
+                        <select id="assunto" name="assunto" required>
+                            <option value="" disabled selected>Assunto</option>
+                            <option value="duvida">Dúvida</option>
+                            <option value="sugestao">Sugestão</option>
+                            <option value="pedido">Pedido</option>
+                            <option value="parceria">Parceria</option>
+                            <option value="reclamacao">Reclamação</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensagem" class="somenteLeitor">Mensagem</label>
+                        <div class="mensagemWrapper">
+                            <textarea id="mensagem" name="mensagem" rows="5" maxlength="500" placeholder="Mensagem..." required></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btnEnviar">
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M58 8 L6 28 L26 36 L34 56 Z"/>
+                            <path d="M26 36 L58 8"/>
+                        </svg>
+                        Enviar Mensagem
+                    </button>
+                </form>
+
+                <p class="seguranca">
+                    <img src="../img/Icones/iconeSeguranca.svg" alt="">
+                    Seus dados estão seguros. Não compartilhamos suas informações.
+                </p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>&copy; 2026 Café Central. Todos os Direitos Reservados</p>
+        <p><a href="contato.html">Entre em Contato</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/supabaseClient.js"></script>
+    <script src="../js/contato.js"></script>
+    <script src="../js/sessao.js"></script>
+</body>
 </html>

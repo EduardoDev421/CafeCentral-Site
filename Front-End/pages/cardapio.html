@@ -1,71 +1,65 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cardápio - Café Central</title>
     <link rel="stylesheet" href="../css/Cardapio.css">
 </head>
-
 <body>
     <header class="topo">
         <div class="logo">
             <a href="../index.html">
-                <img src="../img/cafe_central_logo_classic.png" width="120" height="120"
-                    style="display: block; margin: 0 auto" alt="Logo Café Central">
+                <img src="../img/cafe_central_logo_classic.png" width="120" height="120" alt="Logo Café Central">
             </a>
 
             <div class="icones">
                 <a href="login.html">
-                    <img class="iconeLogin" src="../img/Icones/IconeLogin.svg" alt="Icone Login">
+                    <img class="iconeLogin" src="../img/Icones/IconeLogin.svg" alt="Ícone de login">
                 </a>
                 <a href="carrinho.html">
-                    <img class="iconeComprar" src="../img/Icones/IconeCarrinho.svg" alt="Icone Compras">
+                    <img class="iconeComprar" src="../img/Icones/IconeCarrinho.svg" alt="Ícone do carrinho de compras">
                 </a>
             </div>
         </div>
         <nav class="menu">
             <a href="../index.html">Início</a>
-            <a href="../pages/SobreNós.html">Sobre</a>
-            <a href="../pages/cardapio.html" class="ativo">Cardápio</a>
-            <a href="../pages/contato.html">Contato</a>
+            <a href="SobreNós.html">Sobre</a>
+            <a href="cardapio.html" class="ativo" aria-current="page">Cardápio</a>
+            <a href="contato.html">Contato</a>
         </nav>
     </header>
 
     <main class="cardapio">
         <div class="CardapioText">
             <h1>Nosso Cardápio</h1>
-            <div class="divisor">
-                <span></span>
-            </div>
+            <div class="divisor"><span></span></div>
             <p>Cafés especiais, bebidas artesanais e lanches feitos com ingredientes selecionados. <br>
                 Tudo para tornar seu momento ainda mais especial.
             </p>
         </div>
+
         <div class="CardapioInicio">
             <div class="procura">
                 <div class="busca">
-                    <input type="text" id="BuscarItens" placeholder="Buscar no cardápio...">
+                    <input type="text" id="BuscarItens" placeholder="Buscar no cardápio..." aria-label="Buscar no cardápio">
                 </div>
 
-                <select id="filtroTipo" class="filtro">
+                <select id="filtroTipo" class="filtro" aria-label="Filtrar por tipo">
                     <option value="">Todos os produtos</option>
                     <option value="cafe">Cafés</option>
-                    <option value="bebida">Bebidas</option>
                     <option value="lanche">Lanches</option>
                     <option value="sobremesa">Sobremesas</option>
                 </select>
 
-                <select id="filtroCategoria" class="filtro">
+                <select id="filtroCategoria" class="filtro" aria-label="Filtrar por categoria">
                     <option value="">Todas as categorias</option>
                     <option value="quente">Quentes</option>
-                    <option value="gelado">Gelados</option>
                     <option value="doce">Doces</option>
                     <option value="salgado">Salgados</option>
                 </select>
 
-                <select id="ordenacao" class="filtro">
+                <select id="ordenacao" class="filtro" aria-label="Ordenar produtos">
                     <option value="">Ordenar por</option>
                     <option value="menor-preco">Menor preço</option>
                     <option value="maior-preco">Maior preço</option>
@@ -75,17 +69,19 @@
             </div>
 
             <section id="ListaItens" class="listaProdutos">
-                <!-- Produtos -->
+                <!-- Produtos renderizados pelo cardapio.js -->
             </section>
         </div>
     </main>
 
     <footer class="rodape">
-        <p>&reg; 2026 Café Central. Todos os Direitos Reservados</p>
-        <p><a href="../pages/contato.html">Entre em Contato</a></p>
+        <p>&copy; 2026 Café Central. Todos os Direitos Reservados</p>
+        <p><a href="contato.html">Entre em Contato</a></p>
     </footer>
 
-    <script type="module" src="../js/cardapio.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/supabaseClient.js"></script>
+    <script src="../js/cardapio.js"></script>
+    <script src="../js/sessao.js"></script>
 </body>
-
 </html>

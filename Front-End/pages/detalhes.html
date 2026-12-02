@@ -1,51 +1,58 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Detalhes - Café Central</title>
-        <meta name="viewport", content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="../css/style.css">
-        <link rel="stylesheet" href="../css/detalhes.css">
-    </head>
+<html lang="pt-BR">
 
-    <body>
-        <header class="topo">
-            <div class="logo">
-                <a href="../index.html">
-                    <img src="../img/cafe_central_logo_classic.png" width="120" height="120" style="display: block; margin: 0 auto" alt="Logo Café Central">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes - Café Central</title>
+    <link rel="stylesheet" href="../css/detalhes.css">
+</head>
+
+<body>
+    <header class="topo">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../img/cafe_central_logo_classic.png" alt="Café Central - página inicial">
+            </a>
+
+            <div class="icones">
+                <a href="login.html" aria-label="Entrar">
+                    <img src="../img/Icones/IconeLogin.svg" alt="">
                 </a>
-
-                <div class="icones">
-                    <a href="../pages/login.html">
-                        <img  class="iconeLogin" src="../img/Icones/IconeLogin.svg" alt="Icone Login">
-                    </a>
-                    <a href="../pages/carrinho.html">
-                        <img class="iconeComprar" src="../img/Icones/IconeCarrinho.svg" alt="Icone Compras">
-                    </a>
-                </div>
+                <a href="carrinho.html" aria-label="Carrinho de compras">
+                    <img src="../img/Icones/IconeCarrinho.svg" alt="">
+                </a>
             </div>
-            <nav class="menu">
-                <a href="../index.html">Início</a>
-                <a href="../pages/SobreNós.html">Sobre</a>
-                <a href="../pages/cardapio.html">Cardápio</a>
-                <a href="../pages/contato.html">Contato</a>
-            </nav>
-        </header>
+        </div>
+        <nav class="menu" aria-label="Principal">
+            <a href="../index.html">Início</a>
+            <a href="SobreNós.html">Sobre</a>
+            <a href="cardapio.html" class="ativo">Cardápio</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+    </header>
 
-        <main class="detalhesCardapio">
-            <p id="mensagemDetalhes">
-                Carregando informações do curso
-            </p>
-        </main>
+    <main class="detalhes">
+        <nav class="migalhas" aria-label="Você está em">
+            <a href="../index.html">Início</a>
+            <span aria-hidden="true">/</span>
+            <a href="cardapio.html">Cardápio</a>
+            <span aria-hidden="true">/</span>
+            <span id="migalhaProduto" aria-current="page">Detalhes do Produto</span>
+        </nav>
 
-        <article id="conteudoCardapio" class="detalheCard">
-            
-        </article>
+        <p id="mensagemDetalhes" role="status">Carregando informações do produto...</p>
 
-        <footer class="rodape">
-            <p>&reg; 2026 Café Central. Todos os Direitos Reservados</p>
-            <p><a href="../pages/contato.html">Entre em Contato</a></p>
-        </footer>
+        <article id="conteudoCardapio" class="detalheCard" hidden></article>
+    </main>
+
+    <footer class="rodape">
+        <p>&reg; 2026 Café Central. Todos os Direitos Reservados</p>
+        <p><a href="contato.html">Entre em Contato</a></p>
+    </footer>
 
     <script type="module" src="../js/detalhes.js"></script>
-    </body>
+    <script src="../js/sessao.js"></script>
+</body>
+
 </html>

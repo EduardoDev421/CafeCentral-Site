@@ -1,54 +1,90 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="A Café Central é uma cafeteria local, simples mas que atende todos os gostos!">
-        <link rel="stylesheet" href="css/style.css">
-        <link rel="stylesheet" href="css/index.css">
-        <title>Café Central</title>
-    </head>
-    <body>
-        <header class="topo">
-            <div class="logo">
-                <a href="../Front-End/index.html">
-                    <img src="../Front-End/img/cafe_central_logo_classic.png" width="120" height="120" style="display: block; margin: 0 auto" alt="Logo Café Central">
-                </a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A Café Central é uma cafeteria local, simples mas que atende todos os gostos!">
+    <link rel="stylesheet" href="css/index.css">
+    <title>Café Central</title>
+</head>
+<body>
+    <header class="topo">
+        <div class="logo">
+            <a href="../Front-End/index.html">
+                <img src="../Front-End/img/cafe_central_logo_classic.png" width="120" height="120"
+                    style="display: block; margin: 0 auto" alt="Logo Café Central">
+            </a>
 
-                <div class="icones">
-                    <a href="../Front-End/pages/login.html">
-                        <img  class="iconeLogin" src="../Front-End/img/Icones/IconeLogin.svg" alt="Icone Login">
-                    </a>
-                    <a href="../Front-End/pages/Carrinho.html">
-                        <img class="iconeComprar" src="../Front-End/img/Icones/IconeCarrinho.svg" alt="Icone Compras">
-                    </a>
+            <div class="icones">
+                <a href="../Front-End/pages/login.html">
+                    <img class="iconeLogin" src="../Front-End/img/Icones/IconeLogin.svg" alt="Icone Login">
+                </a>
+                <a href="../Front-End/pages/Carrinho.html">
+                    <img class="iconeComprar" src="../Front-End/img/Icones/IconeCarrinho.svg" alt="Icone Compras">
+                </a>
+            </div>
+        </div>
+        <nav class="menu">
+            <a href="../Front-End/index.html" class="ativo">Início</a>
+            <a href="../Front-End/pages/SobreNós.html">Sobre</a>
+            <a href="../Front-End/pages/cardapio.html">Cardápio</a>
+            <a href="../Front-End/pages/contato.html">Contato</a>
+        </nav>
+    </header>
+    <main>
+        <section class="inicio">
+            <div class="inicioTexto">
+                <p class="boasVindas">Bem-vindo ao Café Central</p>
+                <h1>Mais que café,<br>
+                    uma <span>experiência.</span></h1>
+                <p class="descricao">
+                    Sabor, qualidade e um ambiente aconchegante para tornar seu momento ainda melhor.
+                </p>
+                <a class="botao" href="pages/cardapio.html">
+                    Conheça nosso cardápio <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="diferenciais">
+            <div class="diferenciaisTextos">
+                <div class="info">
+                    <img src="img/Icones/IconeFolhaCafe.svg" alt="">
+                    <div class="infoTexto">
+                        <h2>Cafés Especiais</h2>
+                        <p>Sabor incomparável</p>
+                    </div>
+                </div>
+                <div class="info">
+                    <img src="img/Icones/IconeXicara.svg" alt="">
+                    <div class="infoTexto">
+                        <h2>Ambiente Aconchegante</h2>
+                        <p>Perfeito para todos os momentos</p>
+                    </div>
+                </div>
+                <div class="info">
+                    <img src="img/Icones/IconeMoedor.svg" alt="">
+                    <div class="infoTexto">
+                        <h2>Qualidade Garantida</h2>
+                        <p>Sempre o melhor para você</p>
+                    </div>
                 </div>
             </div>
-            <nav class="menu">
-                <a href="../Front-End/index.html" class="ativo">Início</a>
-                <a href="../Front-End/pages/SobreNós.html">Sobre</a>
-                <a href="../Front-End/pages/cardapio.html">Cardápio</a>
-                <a href="../Front-End/pages/contato.html">Contato</a>
-            </nav>
-        </header>
+        </section>
 
-        <main class="hero">
-            <section class="hero-principal">
-                <div class="hero-container">
-                    <div class="hero-imagem">
-                        <img src="img/cafe_central_interior.png" alt="Foto do Café Central">
-                    </div>
-                    <div class="hero-texto">
-                        <h2>Bem Vindo ao</h2>
-                        <h1>Café Central</h1>
-                    </div>
-                </div>
-            </section>
-        </main>
+        <section class="produtosDestaque">
+            <h2><span>Produtos em <strong>Destaque</strong></span></h2>
 
-        <footer class="rodape">
-            <p>&reg; 2026 Café Central. Todos os Direitos Reservados</p>
-            <p><a href="../Front-End/pages/contato.html">Entre em Contato</a></p>
-        </footer>
-    </body>
+            <div id="ListaProdutosDestaques" class="produtosCards"></div>
+        </section>
+    </main>
+    <footer class="rodape">
+        <p>&copy; 2026 Café Central. Todos os Direitos Reservados</p>
+        <p><a href="pages/contato.html">Entre em Contato</a></p>
+    </footer>
+
+    <script src="js/destaques.js"></script>
+    <script src="js/sessao.js"></script>
+</body>
+
 </html>

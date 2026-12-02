@@ -1,74 +1,74 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Carrinho - Café Central</title>
-        <link rel="stylesheet" href="../css/style.css">
-        <link rel="stylesheet" href="../css/carrinho.css">
-    </head>
-    <body>
-        <header class="topo">
-            <div class="logo">
-                <a href="../index.html">
-                    <img src="../img/cafe_central_logo_classic.png" width="120" height="120" style="display: block; margin: 0 auto" alt="Logo Café Central">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Café Central</title>
+    <link rel="stylesheet" href="../css/carrinho.css">
+</head>
+<body>
+    <header class="topo">
+        <div class="logo">
+            <a href="../index.html">
+                <img class="logoImagem" src="../img/cafe_central_logo_classic.png"
+                     width="120" height="120" alt="Logo Café Central">
+            </a>
+
+            <div class="icones">
+                <a href="login.html">
+                    <img class="iconeLogin" src="../img/Icones/IconeLogin.svg" alt="Ícone de login">
                 </a>
-
-                <div class="icones">
-                    <a href="login.html">
-                        <img  class="iconeLogin" src="../img/Icones/IconeLogin.svg" alt="Icone Login">
-                    </a>
-                    <a href="carrinho.html">
-                        <img class="iconeComprar" src="../img/Icones/IconeCarrinho.svg" alt="Icone Compras">
-                    </a>
-                </div>
+                <a href="carrinho.html">
+                    <img class="iconeComprar" src="../img/Icones/IconeCarrinho.svg" alt="Ícone do carrinho de compras">
+                </a>
             </div>
-            <nav class="menu">
-                <a href="../index.html">Início</a>
-                <a href="../pages/SobreNós.html">Sobre</a>
-                <a href="../pages/cardapio.html">Cardápio</a>
-                <a href="../pages/contato.html">Contato</a>
-            </nav>
-        </header>
+        </div>
 
-        <main class="cardapio-container">
-            <h1 class="cardapio-titulo">Seu Carrinho</h1>
+        <nav class="menu">
+            <a href="../index.html">Início</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="cardapio.html">Cardápio</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+    </header>
 
-            <div class="carrinho-container">
-                <div class="carrinho-lista" id="listaCarrinho">
-                    <!-- Itens do carrinho serão renderizados aqui -->
+    <main class="cardapio-container">
+        <h1 class="cardapio-titulo">Seu Carrinho</h1>
+
+        <div class="carrinho-container">
+            <section class="carrinho-lista" id="listaCarrinho" aria-label="Itens do carrinho">
+                <!-- Itens renderizados pelo carrinho.js -->
+            </section>
+
+            <aside class="carrinho-resumo">
+                <h2>Resumo do Pedido</h2>
+
+                <div class="resumo-item">
+                    <span>Subtotal:</span>
+                    <span id="valorSubtotal">R$ 0,00</span>
+                </div>
+                <div class="resumo-item">
+                    <span>Entrega:</span>
+                    <span>Grátis</span>
+                </div>
+                <div class="resumo-total">
+                    <span>Total:</span>
+                    <span id="valorTotal">R$ 0,00</span>
                 </div>
 
-                <div class="carrinho-resumo">
-                    <h2>Resumo</h2>
-                    <div class="resumo-item">
-                        <span>Subtotal:</span>
-                        <span id="valorTotal">R$ 0,00</span>
-                    </div>
-                    <div class="resumo-item">
-                        <span>Entrega:</span>
-                        <span>Grátis</span>
-                    </div>
-                    <div class="resumo-total">
-                        <span>Total:</span>
-                        <span id="valorTotal">R$ 0,00</span>
-                    </div>
-                    <button class="btn-finalizar" id="btnFinalizar">Finalizar Pedido</button>
-                    <a href="cardapio.html">
-                        <button class="btn-continuar">Continuar Comprando</button>
-                    </a>
-                    <button class="btn-continuar" id="btnLimpar" style="background: #dc3545; color: white; margin-top: 1rem;">
-                        Limpar Carrinho
-                    </button>
-                </div>
-            </div>
-        </main>
+                <button type="button" class="btn-finalizar" id="btnFinalizar">Finalizar Pedido</button>
+                <a class="btn-continuar" href="cardapio.html">Continuar Comprando</a>
+                <button type="button" class="btn-limpar" id="btnLimpar">Limpar Carrinho</button>
+            </aside>
+        </div>
+    </main>
 
-        <footer class="rodape">
-            <p>&reg; 2026 Café Central. Todos os Direitos Reservados</p>
-            <p><a href="contato.html">Entre em Contato</a></p>
-        </footer>
+    <footer class="rodape">
+        <p>&copy; 2026 Café Central. Todos os Direitos Reservados</p>
+        <p><a href="contato.html">Entre em Contato</a></p>
+    </footer>
 
-        <script type="module" src="../js/carrinho.js"></script>
-    </body>
+    <script src="../js/carrinho.js" defer></script>
+    <script src="../js/sessao.js"></script>
+</body>
 </html>

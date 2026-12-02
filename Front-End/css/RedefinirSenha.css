@@ -1,0 +1,453 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap");
+
+:root {
+    /* Cores */
+    --fundo: #412D1C;
+    --fundo-escuro: #2A190A;
+    --superficie: #4A321F;
+    --superficie-clara: #5A3B23;
+    --bronze: #AB886D;
+    --dourado: #E4AD76;
+    --dourado-forte: #D99545;
+    --creme: #F4E5D0;
+    --branco: #FAF7F3;
+    --texto-suave: #D8C1A7;
+    --placeholder: #B9A18A;
+    --borda: #8A6040;
+    --rodape: #202427;
+    --erro: #DC3545;
+
+    /* Fontes */
+    --serifa: "Playfair Display", Georgia, serif;
+    --sans: "Inter", system-ui, sans-serif;
+
+    /* Formas */
+    --raio-p: 8px;
+    --raio-m: 12px;
+    --raio-g: 20px;
+    --raio-pill: 999px;
+    --sombra: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* ======= CONFIGURAÇÕES GERAIS ======= */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--sans);
+    line-height: 1.5;
+    color: var(--creme);
+    background-color: var(--fundo);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1, h2, h3 {
+    font-family: var(--serifa);
+    font-weight: 600;
+}
+
+/* ======= CABEÇALHO ======= */
+.topo {
+    padding: 20px;
+    background-color: var(--bronze);
+}
+
+/* .logo é uma linha com 3 colunas: vazio | logo | ícones */
+.logo {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.logo > a {
+    grid-column: 2;
+}
+
+.logo > a img {
+    height: 100px;
+    width: auto;
+    margin: 0 auto;
+}
+
+.icones {
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icones img {
+    width: 28px;
+    height: 28px;
+}
+
+/* ======= MENU DE NAVEGAÇÃO ======= */
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.menu a {
+    margin: 5px 50px;
+    color: var(--branco);
+    font-family: var(--serifa);
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: var(--dourado);
+}
+
+.menu a.ativo {
+    color: var(--dourado);
+    border-bottom: 3px solid var(--dourado);
+    padding-bottom: 5px;
+}
+
+/* ======= RODAPÉ ======= */
+footer.rodape {
+    margin-top: auto;
+    padding: 20px;
+    background-color: var(--rodape);
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+}
+
+footer.rodape a {
+    color: var(--dourado);
+    text-decoration: none;
+}
+
+footer.rodape a:hover {
+    text-decoration: underline;
+}
+
+footer.rodape p {
+    margin: 5px 0;
+}
+
+/* ======= RESPONSIVO (cabeçalho e rodapé) ======= */
+@media (max-width: 900px) {
+    .menu a {
+        margin: 5px 20px;
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .topo {
+        padding: 12px;
+    }
+
+    .logo > a img {
+        height: 80px;
+    }
+
+    .menu a {
+        margin: 5px 12px;
+        font-size: 1.1rem;
+    }
+
+    footer.rodape {
+        padding: 15px;
+        font-size: 12px;
+    }
+}
+
+/* =====================================================
+   PÁGINAS: ESQUECEU / REDEFINIR SENHA
+===================================================== */
+.BackGroundSenha {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    background-image: url("../img/BackGroundCadastro.png");
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+.ContainerSenha {
+    width: 1000px;
+    max-width: 100%;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-g);
+}
+
+.FundoContainer {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    padding: 40px 55px;
+    background-image: url("../img/BackgroundCardCadastro.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: var(--raio-g);
+    overflow: hidden;
+}
+
+/* ----- Lado esquerdo ----- */
+.introSenha {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.introLogo {
+    width: 150px;
+}
+
+.introLogo img {
+    width: 100%;
+    height: auto;
+}
+
+.introSenha h2 {
+    margin: 0;
+    color: var(--creme);
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.introSenha h2 span {
+    color: var(--dourado);
+    font-style: italic;
+}
+
+.separadorMenor {
+    width: 100px;
+    height: 2px;
+    margin: 15px 0;
+    background-color: var(--dourado-forte);
+}
+
+.introSenha p {
+    margin: 18px 0 0;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+/* ----- Lado direito (formulário) ----- */
+.FormularioSenha {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 50%;
+    padding-left: 25px;
+    border-left: 1px solid var(--borda);
+}
+
+.FormularioSenha h1 {
+    margin: 0;
+    color: var(--creme);
+    font-size: 2.2rem;
+    text-align: center;
+}
+
+.subtituloSenha {
+    margin: 8px 0 10px;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.FormSenha {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+}
+
+.FormSenha label {
+    align-self: flex-start;
+    margin: 10px 0;
+    color: var(--creme);
+    font-size: 0.95rem;
+}
+
+.inputBox {
+    display: flex;
+    align-items: center;
+    width: 400px;
+    max-width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-m);
+}
+
+.inputBox svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-right: 12px;
+    fill: none;
+    stroke: var(--texto-suave);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.inputBox input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--creme);
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.inputBox input::placeholder {
+    color: var(--placeholder);
+}
+
+.inputBox:focus-within {
+    border-color: var(--dourado);
+}
+
+/* Mensagem de erro / sucesso */
+.mensagemSenha {
+    width: 400px;
+    max-width: 100%;
+    min-height: 1.4em;
+    margin: 14px 0 0;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.mensagemSenha.erro {
+    color: #FF9AA2;
+}
+
+.mensagemSenha.sucesso {
+    color: var(--dourado);
+}
+
+/* ----- Botão ----- */
+.BtnSenha {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 16px;
+    padding: 12px 0;
+    border: 1px solid var(--dourado-forte);
+    border-radius: var(--raio-pill);
+    background-color: var(--dourado-forte);
+    color: var(--fundo-escuro);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.BtnSenha:hover:not(:disabled) {
+    background-color: var(--creme);
+}
+
+.BtnSenha:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Link de volta ao login */
+.linkVoltar {
+    margin: 15px 0 10px;
+    text-align: center;
+}
+
+.linkVoltar a {
+    color: var(--creme);
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.linkVoltar a span {
+    color: var(--dourado);
+}
+
+.linkVoltar a:hover span {
+    text-decoration: underline;
+}
+
+/* ======= RESPONSIVO (senha) ======= */
+@media (max-width: 900px) {
+    .FundoContainer {
+        flex-direction: column;
+        gap: 30px;
+        padding: 30px 25px;
+    }
+
+    .introSenha,
+    .FormularioSenha {
+        width: 100%;
+    }
+
+    .FormularioSenha {
+        padding-left: 0;
+        padding-top: 25px;
+        border-left: none;
+        border-top: 1px solid var(--borda);
+    }
+
+    .inputBox,
+    .mensagemSenha {
+        width: 100%;
+    }
+
+    .introSenha h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .FormularioSenha h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* ----- Só na página Redefinir: estado de carregamento do link ----- */
+.estadoLink {
+    width: 400px;
+    max-width: 100%;
+    margin: 20px 0 0;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.estadoLink a {
+    color: var(--dourado);
+}
+
+.FormSenha[hidden],
+.estadoLink[hidden] {
+    display: none;
+}

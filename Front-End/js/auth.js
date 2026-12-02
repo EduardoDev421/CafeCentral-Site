@@ -1,18 +1,23 @@
 const formCadastro = document.getElementById("formCadastro");
 const formLogin = document.getElementById("formLogin");
-const API_URL = "http://localhost:3000";
 
 if (formCadastro) {
-    formCadastro.addEventListener("submit", async function(event) {
+    formCadastro.addEventListener("submit", async (event) => {
         event.preventDefault();
+
         const nome = document.getElementById("nome").value.trim();
         const email = document.getElementById("email").value.trim();
         const senha = document.getElementById("senha").value;
         const confirmaSenha = document.getElementById("confirmaSenha").value;
         const mensagemCadastro = document.getElementById("mensagemCadastro");
-        
+        const botao = formCadastro.querySelector("button[type='submit']");
+
         if (!nome || !email || !senha || !confirmaSenha) {
             mensagemCadastro.textContent = "Preencha todos os campos.";
+            return;
+        }
+        if (senha.length < 8) {
+            mensagemCadastro.textContent = "A senha deve ter no mínimo 8 caracteres.";
             return;
         }
         if (senha !== confirmaSenha) {
@@ -20,56 +25,91 @@ if (formCadastro) {
             return;
         }
 
+        botao.disabled = true;
+        mensagemCadastro.textContent = "Cadastrando...";
+
         try {
-            const resposta = await fetch(`${API_URL}/cadastro`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ nome, email, senha })
+            const { data, error } = await supabaseClient.auth.signUp({
+                email,
+                password: senha,
+                options: { data: { nome } }
             });
 
-            const dados = await resposta.json();
-            mensagemCadastro.textContent = dados.mensagem || dados.error;
-            if (resposta.ok) {
-                formCadastro.reset();
-                setTimeout(() => window.location.href = "login.html", 2000);
+            if (error) {
+                mensagemCadastro.textContent = traduzirErro(error);
+                botao.disabled = false;
+                return;
             }
-        } catch (error) {
+
+            // E-mail já cadastrado: o Supabase devolve identities vazio
+            if (data.user && data.user.identities && data.user.identities.length === 0) {
+                mensagemCadastro.textContent = "E-mail já cadastrado.";
+                botao.disabled = false;
+                return;
+            }
+
+            await supabaseClient.auth.signOut();
+
+            formCadastro.reset();
+            mensagemCadastro.textContent = "Cadastro realizado com sucesso!";
+            botao.disabled = false;
+        } catch (erro) {
+            console.error(erro);
             mensagemCadastro.textContent = "Erro ao conectar com o servidor.";
+            botao.disabled = false;
         }
     });
 }
 
 if (formLogin) {
-    formLogin.addEventListener("submit", async function(event) {
+    formLogin.addEventListener("submit", async (event) => {
         event.preventDefault();
+
         const email = document.getElementById("emailLogin").value.trim();
         const senha = document.getElementById("senhaLogin").value;
         const mensagemLogin = document.getElementById("mensagemLogin");
-        
+        const botao = formLogin.querySelector("button[type='submit']");
+
         if (!email || !senha) {
             mensagemLogin.textContent = "Preencha os campos.";
             return;
         }
 
+        botao.disabled = true;
+
         try {
-            const resposta = await fetch(`${API_URL}/login`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "include",
-                body: JSON.stringify({email, senha})
+            const { error } = await supabaseClient.auth.signInWithPassword({
+                email,
+                password: senha
             });
 
-            const dados = await resposta.json();
-
-            if (resposta.ok) {
-                window.location.href = "cardapio.html";
-                console.log("O script carregou com sucesso!");
-            } else {
-                mensagemLogin.textContent = dados.mensagemLogin || dados.error;
+            if (error) {
+                mensagemLogin.textContent = traduzirErro(error);
+                botao.disabled = false;
+                return;
             }
-        } catch (error) {
-            console.error(error);
+
+            window.location.href = "cardapio.html";
+        } catch (erro) {
+            console.error(erro);
             mensagemLogin.textContent = "Erro ao conectar com o servidor.";
+            botao.disabled = false;
         }
     });
+}
+
+// Traduz os erros mais comuns (o Supabase responde em inglês)
+function traduzirErro(error) {
+    const msg = (error.message || "").toLowerCase();
+
+    if (error.status === 429 || msg.includes("rate limit") || msg.includes("too many")) {
+        return "Muitas tentativas. Aguarde alguns minutos e tente de novo.";
+    }
+    if (msg.includes("invalid login credentials")) return "E-mail ou senha inválidos.";
+    if (msg.includes("email not confirmed")) return "Confirme seu e-mail antes de entrar.";
+    if (msg.includes("already registered")) return "E-mail já cadastrado.";
+    if (msg.includes("password should be")) return "Senha muito fraca. Use pelo menos 8 caracteres.";
+    if (msg.includes("invalid email") || msg.includes("unable to validate email")) return "E-mail inválido.";
+
+    return "Ocorreu um erro. Tente novamente.";
 }

@@ -1,78 +1,184 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap");
+
+/* =====================================================
+   PADRÃO DO SITE — este bloco é igual em todos os .css
+   Cores, fontes e formas ficam só nas variáveis abaixo
+===================================================== */
+:root {
+    /* Cores */
+    --fundo: #412D1C;
+    --fundo-escuro: #2A190A;
+    --superficie: #4A321F;
+    --superficie-clara: #5A3B23;
+    --bronze: #AB886D;
+    --dourado: #E4AD76;
+    --dourado-forte: #D99545;
+    --creme: #F4E5D0;
+    --branco: #FAF7F3;
+    --texto-suave: #D8C1A7;
+    --placeholder: #B9A18A;
+    --borda: #8A6040;
+    --rodape: #202427;
+    --erro: #DC3545;
+
+    /* Fontes */
+    --serifa: "Playfair Display", Georgia, serif;
+    --sans: "Inter", system-ui, sans-serif;
+
+    /* Formas */
+    --raio-p: 8px;
+    --raio-m: 12px;
+    --raio-g: 20px;
+    --raio-pill: 999px;
+    --sombra: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
 /* ======= CONFIGURAÇÕES GERAIS ======= */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: "Playfair Display", serif;
     margin: 0;
     padding: 0;
-    color: #F4E5D0;
-    background-color: #412D1C;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    font-family: var(--sans);
+    line-height: 1.5;
+    color: var(--creme);
+    background-color: var(--fundo);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1, h2, h3 {
+    font-family: var(--serifa);
+    font-weight: 600;
 }
 
 /* ======= CABEÇALHO ======= */
-header.topo {
-    background-color: #AB886D;
-    color: #F4E5D0;
+.topo {
     padding: 20px;
+    background-color: var(--bronze);
 }
 
-header.topo a { 
-    text-decoration: none;
-    font-size: 30px;
-}
-
+/* .logo é uma linha com 3 colunas: vazio | logo | ícones */
 .logo {
-    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin-bottom: 10px;
 }
 
-.logo a, img {
-    display: flex;
-    justify-content: center;
+.logo > a {
+    grid-column: 2;
+}
+
+.logo > a img {
+    height: 100px;
+    width: auto;
+    margin: 0 auto;
 }
 
 .icones {
+    grid-column: 3;
+    justify-self: end;
     display: flex;
-    justify-content: flex-end;
+    align-items: center;
     gap: 10px;
 }
 
-.icones a,img{
-    display: flex;
-    justify-content: flex-end;
-    flex-direction: row;
+.icones img {
+    width: 28px;
+    height: 28px;
 }
 
 /* ======= MENU DE NAVEGAÇÃO ======= */
-nav.menu {
+.menu {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
 }
 
-nav.menu a {
-    color: #faf7f3;
+.menu a {
     margin: 5px 50px;
-    font-weight: bold;
+    color: var(--branco);
+    font-family: var(--serifa);
+    font-size: 1.6rem;
+    font-weight: 700;
     text-decoration: none;
     transition: color 0.3s;
-    position: relative;
 }
 
-nav.menu a:hover {
-    color: #e4ad76;
+.menu a:hover {
+    color: var(--dourado);
 }
 
-nav.menu a.ativo {
-    color: #e4ad76;
-    border-bottom: 3px solid #e4ad76;
+.menu a.ativo {
+    color: var(--dourado);
+    border-bottom: 3px solid var(--dourado);
     padding-bottom: 5px;
 }
 
-/* ======= CADASTRO ======= */
+/* ======= RODAPÉ ======= */
+footer.rodape {
+    margin-top: auto;
+    padding: 20px;
+    background-color: var(--rodape);
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+}
 
+footer.rodape a {
+    color: var(--dourado);
+    text-decoration: none;
+}
+
+footer.rodape a:hover {
+    text-decoration: underline;
+}
+
+footer.rodape p {
+    margin: 5px 0;
+}
+
+/* ======= RESPONSIVO (cabeçalho e rodapé) ======= */
+@media (max-width: 900px) {
+    .menu a {
+        margin: 5px 20px;
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .topo {
+        padding: 12px;
+    }
+
+    .logo > a img {
+        height: 80px;
+    }
+
+    .menu a {
+        margin: 5px 12px;
+        font-size: 1.1rem;
+    }
+
+    footer.rodape {
+        padding: 15px;
+        font-size: 12px;
+    }
+}
+
+/* =====================================================
+   PÁGINA: CADASTRO
+===================================================== */
 .BackGroundCardastro {
-    position: relative;
     width: 100%;
     min-height: 100vh;
     display: flex;
@@ -86,132 +192,39 @@ nav.menu a.ativo {
     overflow-x: hidden;
 }
 
-
 .ConteudoCadastro {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-}
-
-.TextInicio {
-    text-align: center;
-    margin-top: 50px;
-}
-
-.TextInicio h2{
-    color: #DFA45F;
-    font-size: 20px;
-    margin: 0;
-    margin-bottom: 5px;
-}
-
-.TextInicio h1{
-    color: #F4E8D7;
-    font-size: 45px;
-    margin: 0;
-}
-
-.separadorMenor {
-    display: flex;
-    justify-content: center;
-    width: 100px;
-    height: 2px;
-    background: #d99a50;
-    align-items: center;
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.linha {
-    width: 120px;
-    height: 1px;
-    background: #DFA45F;
-}
-
-.icone {
-    width: 13px;
-    height: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #3A2110;
-    background: #DFA45F;
-    border-radius: 50%;
-    font-size: 7px;
-    transform: rotate(45deg);
-}
-
-.TextInicio p{
-    color: #E9DCCB;
-    font-size: 15px;
-}
-
-.ContainerCadastro {
-    display: flex;
-    justify-content: space-between;
-    border: 1px solid #95602F;
-    border-radius: 20px;
-    margin: 10px 100px 100px 100px;
-}
-
-.FundoContainer {
-    width: 1000px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    background-image: url("../img/BackgroundCardCadastro.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-radius: 22px;
-    overflow: hidden;
-    padding: 30px 55px;
-    gap: 55px;
-}
-
-.introCadastro {
-    width: 45%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    color: #f4e4cf;
-    margin-bottom: 150px;
-}
-
-.introLogo {
-    width: 150px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.introLogo img {
     width: 100%;
-    height: auto;
-    display: block;
+    padding: 0 20px;
 }
 
-.introCadastro h2 {
+/* ----- Título ----- */
+.TextInicio {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.TextInicio h2 {
+    margin: 0 0 5px;
+    color: var(--dourado);
+    font-size: 1.25rem;
+}
+
+.TextInicio h1 {
     margin: 0;
-    color: #F2E5D3;
-    font-family: "Playfair Display", serif;
-    font-size: 40px;
-    font-weight: 500;
-    line-height: 1.1;
+    color: var(--creme);
+    font-size: 2.8rem;
 }
 
-.introCadastro h2 span {
-    color: #E0A15D;
-    font-family: "Great Vibes", cursive;
-    font-size: 38px;
-    font-weight: 400;
+.TextInicio p {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
 }
 
-.TextInicio .separador {
-    width: 205px;
-    height: 20px;
+/* separador com bolinha (span.linha | span.icone | span.linha) */
+.separador {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -219,84 +232,131 @@ nav.menu a.ativo {
     margin: 10px 0 8px;
 }
 
-.TextInicio .linha {
+.separador .linha {
     width: 150px;
     height: 1px;
-    background: #d99a50;
+    background-color: var(--dourado-forte);
 }
 
-.TextInicio .icone {
-    position: relative;
+.separador .icone {
+    flex-shrink: 0;
     width: 13px;
     height: 13px;
-    flex-shrink: 0;
     border-radius: 50%;
-    background: #d99a50;
-    transform: rotate(25deg);
+    background-color: var(--dourado-forte);
 }
 
-.TextInicio .icone::after {
-    content: "";
-    position: absolute;
-    width: 1px;
-    height: 9px;
-    left: 6px;
-    top: 2px;
-    background: #4b250e;
-    border-radius: 50%;
+/* ----- Cartão ----- */
+.ContainerCadastro {
+    width: 1000px;
+    max-width: 100%;
+    margin: 10px 0 80px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-g);
+}
+
+.FundoContainer {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+    padding: 30px 55px;
+    background-image: url("../img/BackgroundCardCadastro.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: var(--raio-g);
+    overflow: hidden;
+}
+
+/* ----- Lado esquerdo ----- */
+.introCadastro {
+    align-self: flex-start;
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.introLogo {
+    width: 150px;
+}
+
+.introLogo img {
+    width: 100%;
+    height: auto;
+}
+
+.introCadastro h2 {
+    margin: 0;
+    color: var(--creme);
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.introCadastro h2 span {
+    color: var(--dourado);
+    font-style: italic;
+}
+
+.separadorMenor {
+    width: 100px;
+    height: 2px;
+    margin: 15px 0;
+    background-color: var(--dourado-forte);
 }
 
 .introCadastro p {
-    margin-top: 18px;
-    color: #E4D5C2;
-    font-family: "Montserrat", sans-serif;
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 1.45;
+    margin: 18px 0 0;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
 }
 
+/* ----- Lado direito (formulário) ----- */
 .FormularioCadastro {
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 50%;
     padding-left: 25px;
-    border-left: 1px solid rgba(206, 145, 76, 0.35);
+    border-left: 1px solid var(--borda);
 }
 
 .FormCadastro {
     display: flex;
     flex-direction: column;
+    width: 100%;
 }
 
 .FormCadastro label {
-    color: #F1E7DA;
-    font-size: 15px;
-    margin-bottom: 10px;
-    margin-top: 10px;
+    margin: 10px 0;
+    color: var(--creme);
+    font-size: 0.95rem;
 }
 
 .inputBox {
     display: flex;
     align-items: center;
     width: 400px;
-    height: 42px;
-    background: #53331E;
-    border: 1px solid #80532D;
-    border-radius: 12px;
+    max-width: 100%;
+    height: 44px;
     padding: 0 14px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-m);
 }
 
 .inputBox svg {
+    flex-shrink: 0;
     width: 16px;
     height: 16px;
     margin-right: 12px;
     fill: none;
-    stroke: #E4D5C2;
+    stroke: var(--texto-suave);
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
-    flex-shrink: 0;
 }
 
 .inputBox input {
@@ -304,106 +364,96 @@ nav.menu a.ativo {
     border: none;
     outline: none;
     background: transparent;
-    color: #F1E7DA;
-    font-family: "Montserrat", sans-serif;
-    font-size: 12px;
+    color: var(--creme);
+    font: inherit;
+    font-size: 0.85rem;
 }
 
 .inputBox input::placeholder {
-    color: #B9A18A;
+    color: var(--placeholder);
 }
 
 .inputBox:focus-within {
-    border-color: #E0A15D;
+    border-color: var(--dourado);
 }
 
 .BtnCadastrar {
-    background-color: #DFA45F;
-    border: 1px solid #DFA45F;
-    color: #53331E;
-    border-radius: 10px;
+    max-width: 400px;
     margin-top: 20px;
-    padding: 10px 150px;
+    padding: 12px 0;
+    border: 1px solid var(--dourado-forte);
+    border-radius: var(--raio-pill);
+    background-color: var(--dourado-forte);
+    color: var(--fundo-escuro);
+    font: inherit;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.3s;
 }
 
 .BtnCadastrar:hover {
-    background-color: #53331E;
-    border: 1px solid #53331E;
-    color: #DFA45F;
-    transition: 0.5s;
-    border-radius: 10px;
-    margin-top: 20px;
-    padding: 10px 150px;
-    cursor: pointer;
+    background-color: var(--creme);
 }
 
-.FormularioCadastro p {
-    margin-bottom: 10px;
-}
-
-.FormularioCadastro p a{
-    text-decoration: none;
-    color: #F1E7DA;
-    font-size: 15px;
-}
-
-.FormularioCadastro p a span{
-    color: #e4ad76
-}
-
-/* ======= RODAPÉ ======= */
-footer.rodape {
-    background-color: #202427;
-    color: #ffff;
+.FormularioCadastro > p {
+    margin: 15px 0 10px;
     text-align: center;
-    padding: 20px;
-    font-size: 14px;
-    margin-top: auto;
 }
 
-footer.rodape a {
-    color: #e4ad76;
+.FormularioCadastro > p a {
+    color: var(--creme);
+    font-size: 0.95rem;
     text-decoration: none;
 }
 
-footer.rodape a:hover {
+.FormularioCadastro > p a span {
+    color: var(--dourado);
+}
+
+.FormularioCadastro > p a:hover span {
     text-decoration: underline;
 }
 
-footer.rodape p {
-    margin: 5px 0;
-}
-
-/* ======= RESPONSIVO ======= */
-@media (max-width: 768px) {
-    nav.menu {
+/* ======= RESPONSIVO (cadastro) ======= */
+@media (max-width: 900px) {
+    .FundoContainer {
         flex-direction: column;
-        gap: 10px;
+        gap: 30px;
+        padding: 30px 25px;
     }
 
-    nav.menu a {
-        margin: 10px 15px;
-        font-size: 0.9em;
+    .introCadastro,
+    .FormularioCadastro {
+        width: 100%;
+        align-self: center;
     }
 
-    header.topo {
-        padding: 15px;
+    .FormularioCadastro {
+        padding-left: 0;
+        padding-top: 25px;
+        border-left: none;
+        border-top: 1px solid var(--borda);
     }
 
-    footer.rodape {
-        font-size: 12px;
-        padding: 15px;
+    .inputBox {
+        width: 100%;
+    }
+
+    .BtnCadastrar {
+        max-width: none;
+    }
+
+    .introCadastro h2 {
+        font-size: 2rem;
     }
 }
 
 @media (max-width: 480px) {
-    nav.menu a {
-        margin: 8px 10px;
-        font-size: 0.8em;
+    .TextInicio h1 {
+        font-size: 2.1rem;
     }
 
-    header.topo {
-        padding: 10px;
+    .separador .linha {
+        width: 70px;
     }
 }

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redefinir senha - Café Central</title>
+    <link rel="stylesheet" href="../css/RedefinirSenha.css">
+</head>
+
+<body>
+    <header class="topo">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../img/cafe_central_logo_classic.png" width="120" height="120"
+                    style="display: block; margin: 0 auto" alt="Logo Café Central">
+            </a>
+        </div>
+        <nav class="menu">
+            <a href="../index.html">Início</a>
+            <a href="../pages/SobreNós.html">Sobre</a>
+            <a href="../pages/cardapio.html">Cardápio</a>
+            <a href="../pages/contato.html">Contato</a>
+        </nav>
+    </header>
+
+    <main class="BackGroundSenha">
+        <div class="ContainerSenha">
+            <div class="FundoContainer">
+                <div class="introSenha">
+                    <div class="introLogo">
+                        <img src="../img/cafe_central_logo_classic.png" alt="Logo Café Central">
+                    </div>
+                    <h2>
+                        Quase lá,<br>
+                        <span>nova senha.</span>
+                    </h2>
+
+                    <div class="separadorMenor"></div>
+
+                    <p>
+                        Escolha uma senha nova<br>
+                        com no mínimo 8 caracteres<br>
+                        e volte a aproveitar seu café.
+                    </p>
+                </div>
+
+                <div class="FormularioSenha">
+                    <h1>NOVA SENHA</h1>
+                    <p class="subtituloSenha">
+                        Defina a nova senha da<br>
+                        sua conta.
+                    </p>
+
+                    <p id="estadoLink" class="estadoLink" role="status">Validando seu link...</p>
+
+                    <form class="FormSenha" id="formRedefinir" novalidate hidden>
+                        <label for="novaSenha">Nova senha:</label>
+
+                        <div class="inputBox">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                            </svg>
+                            <input id="novaSenha" type="password" placeholder="Mínimo 8 caracteres"
+                                minlength="8" autocomplete="new-password" required>
+                        </div>
+
+                        <label for="confirmaSenha">Confirmar nova senha:</label>
+
+                        <div class="inputBox">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                            </svg>
+                            <input id="confirmaSenha" type="password" placeholder="Repita a nova senha"
+                                minlength="8" autocomplete="new-password" required>
+                        </div>
+
+                        <p id="mensagemSenha" class="mensagemSenha" role="alert"></p>
+
+                        <button type="submit" class="BtnSenha" id="btnSalvar">Salvar nova senha</button>
+                    </form>
+
+                    <p class="linkVoltar">
+                        <a href="../pages/login.html">
+                            Quer voltar?
+                            <span>Ir para o login</span>
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="rodape">
+        <p>® 2026 Café Central. Todos os Direitos Reservados</p>
+        <p><a href="../pages/contato.html">Entre em Contato</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="../js/supabaseClient.js"></script>
+    <script src="../js/redefinirSenha.js"></script>
+    <script src="../js/sessao.js"></script>
+</body>
+
+</html>
