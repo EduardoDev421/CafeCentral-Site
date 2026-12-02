@@ -89,7 +89,7 @@ if (formLogin) {
                 return;
             }
 
-            window.location.href = "cardapio.html";
+            window.location.href = "Cardapio.html";
         } catch (erro) {
             console.error(erro);
             mensagemLogin.textContent = "Erro ao conectar com o servidor.";
