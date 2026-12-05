@@ -51,8 +51,18 @@ if (formCadastro) {
             await supabaseClient.auth.signOut();
 
             formCadastro.reset();
-            mensagemCadastro.textContent = "Cadastro realizado com sucesso!";
-            botao.disabled = false;
+
+            if (data.session) {
+                // Já está logado: vai direto para o cardápio
+                mensagemCadastro.textContent = "Cadastro realizado com sucesso! Entrando...";
+                setTimeout(() => {
+                    window.location.href = "cardapio.html";
+                }, 1000);
+            } else {
+                // Confirmação de e-mail ligada: ainda não há sessão
+                mensagemCadastro.textContent = "Cadastro realizado! Confirme seu e-mail para entrar.";
+                botao.disabled = false;
+            }
         } catch (erro) {
             console.error(erro);
             mensagemCadastro.textContent = "Erro ao conectar com o servidor.";
@@ -89,7 +99,7 @@ if (formLogin) {
                 return;
             }
 
-            window.location.href = "Cardapio.html";
+            window.location.href = "cardapio.html";
         } catch (erro) {
             console.error(erro);
             mensagemLogin.textContent = "Erro ao conectar com o servidor.";

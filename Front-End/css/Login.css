@@ -435,6 +435,41 @@ footer.rodape p {
     text-decoration: underline;
 }
 
+.inputBox {
+    position: relative;
+}
+
+.inputBox input[type="password"],
+.inputBox input[type="text"] {
+    padding-right: 44px;
+}
+
+.inputBox .btnOlho {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.7;
+    display: flex;
+    align-items: center;
+}
+
+.inputBox .btnOlho:hover {
+    opacity: 1;
+}
+
+.inputBox .btnOlho svg {
+    position: static;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+}
+
 #mensagemLogin {
     min-height: 1.2em;
     margin: 12px 0 0;
