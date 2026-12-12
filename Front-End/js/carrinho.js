@@ -1,9 +1,11 @@
 const lista = document.getElementById("listaCarrinho");
 const elSubtotal = document.getElementById("valorSubtotal");
 const elTotal = document.getElementById("valorTotal");
+const btnFinalizar = document.getElementById("btnFinalizar");
 
 let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
 let catalogo = [];
+let mensagemPedido = null;
 
 const formatarPreco = (v) =>
     v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -14,12 +16,26 @@ function salvar() {
 
 function imagemDoProduto(id) {
     const produto = catalogo.find(p => p.id === id);
-    return produto ? produto.img : ""; // o JSON já usa ../img/, correto dentro de /pages
+    return produto ? produto.img : "";
+}
+
+function mostrarErro(texto) {
+    let el = document.getElementById("erroPedido");
+    if (!el) {
+        el = document.createElement("p");
+        el.id = "erroPedido";
+        el.setAttribute("role", "alert");
+        el.style.cssText = "color:#E0524B;text-align:center;font-size:14px;margin:0 0 12px;";
+        btnFinalizar.insertAdjacentElement("beforebegin", el);
+    }
+    el.textContent = texto;
 }
 
 function renderizar() {
     if (carrinho.length === 0) {
-        lista.innerHTML = `
+        lista.innerHTML = mensagemPedido
+            ? `<div class="carrinho-vazio"><h2>${mensagemPedido}</h2></div>`
+            : `
             <div class="carrinho-vazio">
                 <h2>Seu carrinho está vazio</h2>
                 <p>Que tal conhecer o nosso cardápio?</p>
@@ -57,7 +73,6 @@ function renderizar() {
     elTotal.textContent = formatarPreco(total);
 }
 
-// Um único listener para todos os botões da lista
 lista.addEventListener("click", (evento) => {
     const botao = evento.target.closest("button[data-acao]");
     if (!botao) return;
@@ -73,6 +88,8 @@ lista.addEventListener("click", (evento) => {
         carrinho = carrinho.filter(i => i.id !== id);
     }
 
+    mostrarErro("");
+
     salvar();
     renderizar();
 });
@@ -81,28 +98,65 @@ document.getElementById("btnLimpar").addEventListener("click", () => {
     if (carrinho.length === 0) return;
     if (confirm("Deseja esvaziar o carrinho?")) {
         carrinho = [];
+        mensagemPedido = null;
+        mostrarErro("");
         salvar();
         renderizar();
     }
 });
 
-document.getElementById("btnFinalizar").addEventListener("click", () => {
-    if (carrinho.length === 0) {
-        alert("Seu carrinho está vazio.");
+btnFinalizar.addEventListener("click", async () => {
+    if (carrinho.length === 0) return;
+
+    mostrarErro("");
+
+    const { data } = await supabaseClient.auth.getSession();
+    if (!data.session) {
+        mostrarErro("Faça login para finalizar seu pedido.");
+        setTimeout(() => { window.location.href = "login.html"; }, 1500);
         return;
     }
-    alert("Pedido finalizado! (aqui entra a etapa de pagamento)");
+
+    const textoOriginal = btnFinalizar.textContent;
+    btnFinalizar.disabled = true;
+    btnFinalizar.textContent = "Enviando...";
+
+    const itens = carrinho.map(i => ({ produto_id: String(i.id), quantidade: i.quantidade }));
+    const { error } = await supabaseClient.from("itens_pedido").insert(itens);
+
+    btnFinalizar.disabled = false;
+    btnFinalizar.textContent = textoOriginal;
+
+    if (error) {
+        console.error("Falha ao finalizar o pedido:", error);
+        mostrarErro("Não foi possível finalizar o pedido. Tente novamente.");
+        return;
+    }
+
+    carrinho = [];
+    salvar();
+    mensagemPedido = "Pedido finalizado! Obrigado pela preferência.";
+    renderizar();
 });
 
-// Busca as imagens no cardápio (o carrinho guarda só id, título, preço e quantidade)
 async function iniciar() {
+    // Exige login para ver o cardápio
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) {
+        window.location.href = "login.html";
+        return;
+    }
+
     try {
         const resposta = await fetch("../data/cardapio.json");
-        if (resposta.ok) catalogo = await resposta.json();
+        if (!resposta.ok) throw new Error(`Erro HTTP ${resposta.status}`);
+
+        produtosCardapio = await resposta.json();
+        aplicarFiltro();
     } catch (erro) {
-        console.error("Não foi possível carregar as imagens:", erro);
+        console.error("Falha ao carregar o cardápio:", erro);
+        ListaItens.innerHTML = "<p>Não foi possível carregar o cardápio.</p>";
     }
-    renderizar();
 }
 
 iniciar();

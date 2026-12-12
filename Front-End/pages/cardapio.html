@@ -5,10 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cardápio</title>
     <link rel="stylesheet" href="../css/cardapio.css">
+    <link rel="stylesheet" href="../css/toast.css">
+    <link rel="icon" type="image/svg+xml" href="../img/favicone.svg?v=2">
 </head>
 <body>
     <header class="topo">
         <div class="logo">
+            <button type="button" class="botaoMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPrincipal">☰</button>
+
             <a href="../index.html">
                 <img src="../img/cafe_central_logo_classic.png" width="120" height="120" alt="Logo Café Central">
             </a>
@@ -22,7 +26,7 @@
                 </a>
             </div>
         </div>
-        <nav class="menu">
+        <nav class="menu" id="menuPrincipal">
             <a href="../index.html">Início</a>
             <a href="SobreNós.html">Sobre Nós</a>
             <a href="cardapio.html" class="ativo" aria-current="page">Cardápio</a>
@@ -81,7 +85,9 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
     <script src="../js/supabaseClient.js"></script>
+    <script src="../js/menu.js"></script>
     <script src="../js/cardapio.js"></script>
     <script src="../js/sessao.js"></script>
+    <script src="../js/toast.js"></script>
 </body>
 </html>

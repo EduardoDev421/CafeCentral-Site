@@ -1,5 +1,5 @@
-// IDs dos produtos que aparecem em destaque (iguais aos do JSON principal)
 const IDS_DESTAQUES = [9, 10, 11, 12];
+const TOTAL_DESTAQUES = 4;
 
 const listaDestaques = document.getElementById("ListaProdutosDestaques");
 
@@ -45,7 +45,6 @@ function criarCard(produto) {
     `;
 }
 
-// ---------- Carrinho (localStorage) ----------
 function adicionarAoCarrinho(id, produtos) {
     const produto = produtos.find(p => p.id === id);
     if (!produto) return;
@@ -60,10 +59,40 @@ function adicionarAoCarrinho(id, produtos) {
     }
 
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
-    alert(`${produto.titulo} foi adicionado ao carrinho!`);
+
+    const quantidade = carrinho.find(i => i.id === id).quantidade;
+    mostrarToastCarrinho({ ...produto, img: ajustarCaminho(produto.img) }, quantidade, "pages/Carrinho.html");
 }
 
-// ---------- Carregamento ----------
+async function buscarRanking() {
+    try {
+        const { data, error } = await supabaseClient
+            .from("produtos_destaque")
+            .select("produto_id, total")
+            .order("total", { ascending: false })
+            .limit(TOTAL_DESTAQUES);
+
+        if (error) throw error;
+        return data.map(linha => Number(linha.produto_id));
+    } catch (erro) {
+        console.error("Falha ao buscar o ranking de destaques:", erro);
+        return [];
+    }
+}
+
+function escolherDestaques(produtos, ranking) {
+    const doRanking = ranking
+        .map(id => produtos.find(p => p.id === id))
+        .filter(Boolean);
+
+    const usados = new Set(doRanking.map(p => p.id));
+    const padrao = IDS_DESTAQUES
+        .map(id => produtos.find(p => p.id === id))
+        .filter(p => p && !usados.has(p.id));
+
+    return [...doRanking, ...padrao].slice(0, TOTAL_DESTAQUES);
+}
+
 async function carregarDestaques() {
     if (!listaDestaques) {
         console.error("Lista de produtos em destaque não encontrada!");
@@ -71,17 +100,17 @@ async function carregarDestaques() {
     }
 
     try {
-        const resposta = await fetch("data/cardapio.json");
+        const [resposta, ranking] = await Promise.all([
+            fetch("data/cardapio.json"),
+            buscarRanking()
+        ]);
         if (!resposta.ok) throw new Error(`Erro HTTP ${resposta.status}`);
 
         const produtos = await resposta.json();
-        const destaques = IDS_DESTAQUES
-            .map(id => produtos.find(p => p.id === id))
-            .filter(Boolean);
+        const destaques = escolherDestaques(produtos, ranking);
 
         listaDestaques.innerHTML = destaques.map(criarCard).join("");
 
-        // Um único listener (delegação de eventos) no lugar de onclick inline
         listaDestaques.addEventListener("click", evento => {
             const botao = evento.target.closest(".btn-carrinho");
             if (botao) adicionarAoCarrinho(Number(botao.dataset.id), produtos);

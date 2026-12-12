@@ -12,6 +12,8 @@
 <body>
     <header class="topo">
         <div class="logo">
+            <button type="button" class="botaoMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPrincipal">☰</button>
+
             <a href="../index.html">
                 <img src="../img/cafe_central_logo_classic.png" width="120" height="120"
                     style="display: block; margin: 0 auto" alt="Logo Café Central">
@@ -26,7 +28,7 @@
                 </a>
             </div>
         </div>
-        <nav class="menu">
+        <nav class="menu" id="menuPrincipal">
             <a href="../index.html">Início</a>
             <a href="../pages/SobreNós.html" class="ativo">Sobre Nós</a>
             <a href="../pages/cardapio.html">Cardápio</a>
@@ -47,7 +49,7 @@
         <div class="SobreInfo">
             <div class="card-sobre">
                 <div>
-                    <img src="../img/ImagemSobre.png">
+                    <img src="../img/ImagemSobre.png" alt="Interior do Café Central">
                 </div>
                 <div class="CardSobreText">
                     <h1>NOSSA HISTÓRIA</h1>
@@ -68,7 +70,7 @@
             <div class="cardsInfo">
                 <div class="cardInfo">
                     <div class="SobreIcone">
-                        <img src="../img/Icones/IconeCafe.svg">
+                        <img src="../img/Icones/IconeCafe.svg" alt="">
                     </div>
                     <div>
                         <h3>QUALIDADE</h3>
@@ -80,7 +82,7 @@
                 </div>
                 <div class="cardInfo">
                     <div class="SobreIcone">
-                        <img src="../img/Icones/Iconecoracao.svg">
+                        <img src="../img/Icones/Iconecoracao.svg" alt="">
                     </div>
                     <div>
                         <h3>ACOLHIMENTO</h3>
@@ -92,7 +94,7 @@
                 </div>
                 <div class="cardInfo">
                     <div class="SobreIcone">
-                        <img src="../img/Icones/IconeTradição.svg">
+                        <img src="../img/Icones/IconeTradição.svg" alt="">
                     </div>
                     <div>
                         <h3>TRADIÇÃO</h3>
@@ -173,15 +175,14 @@
         </div>
 
         <div class="CCardapio">
-                <h2> VENHA CONHECER O CAFÉ CENTRAL</h2>
-                <p>um café, uma história e muitos momentos.</p>
-                <div class="divisor">
-                    <span></span>
-                </div>
-                <a href="../pages/cardapio.html">
-                    CONHEÇA NOSSO CARDÁPIO
-                </a>
-        </div>
+            <h2> VENHA CONHECER O CAFÉ CENTRAL</h2>
+            <p>um café, uma história e muitos momentos.</p>
+            <div class="divisor">
+                <span></span>
+            </div>
+            <a href="../pages/cardapio.html">
+                CONHEÇA NOSSO CARDÁPIO
+            </a>
         </div>
     </main>
 
@@ -190,6 +191,7 @@
         <p><a href="../pages/contato.html">Entre em Contato</a></p>
     </footer>
 
+    <script src="../js/menu.js"></script>
     <script src="../js/sessao.js"></script>
 </body>
 

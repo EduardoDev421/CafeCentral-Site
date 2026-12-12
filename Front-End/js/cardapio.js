@@ -29,7 +29,9 @@ function adicionarAoCarrinho(id) {
     }
 
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
-    alert(`${produto.titulo} foi adicionado ao carrinho!`);
+
+    const quantidade = carrinho.find(i => i.id === id).quantidade;
+    mostrarToastCarrinho(produto, quantidade);
 }
 
 // ---------- Exibição ----------
