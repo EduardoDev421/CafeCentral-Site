@@ -37,7 +37,7 @@
         botao.textContent = "Enviando...";
 
         // O link do e-mail leva para redefinirSenha.html (mesma pasta desta página).
-        const redirectTo = new URL("redefinirSenha.html", window.location.href).href;
+        const redirectTo = new URL("redefinirsenha.html", window.location.href).href;
         const { error } = await cliente.auth.resetPasswordForEmail(email, { redirectTo });
 
         botao.disabled = false;
