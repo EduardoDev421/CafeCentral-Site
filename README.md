@@ -1,128 +1,75 @@
-# Café Central
+# Café Central — Website
 
-# Contexto Profissional:
-    O Café Central é uma cafeteria fictícia localizada em uma região de grande circulação de pessoas. O negócio oferece cafés especiais, bebidas quentes e frias, lanches e sobremesas, atendendo tanto para consumo local quanto para retirada. Atualmente, o Café Central não possui um site institucional. O proprietário deseja fortalecer a identidade da marca, divulgar seus produtos e facilitar o contato com os clientes por meio de um site institucional autoral.
+## Sobre o Projeto
 
-## Objetivo: 
-    Desenvolver um site institucional simples, organizado e responsivo, aplicando conceitos de HTML semântico, organização de arquivos e planejamento de software.
+O Café Central é um projeto acadêmico desenvolvido durante as aulas do curso Técnico em Desenvolvimento de Sistemas. A proposta consiste na criação de um website para uma cafeteria fictícia, com o objetivo de aplicar conhecimentos adquiridos ao longo das aulas e desenvolver habilidades relacionadas à programação e ao desenvolvimento Front-End.
 
+O projeto simula a presença digital de uma cafeteria, apresentando seus produtos, informações e funcionalidades por meio de uma interface organizada e intuitiva.
 
-## Etapa 1 - Escopo
-    Público-alvo: Público em geral.
-    Páginas do site:
-        - Home
-        - Cadastro
-        - Cardápio
-        - CE1
-        - CE2
-        - Contato
-        - DS1
-        - DS2
-        - Login
-        - SL1
-        - SL2
-        - Sobre
+O desenvolvimento também teve como objetivo trabalhar a identidade visual de uma marca, a estruturação de páginas e a experiência de navegação do usuário.
 
-## Etapa 2 - Requisitos
-    Requisitos Funcionais:
-        - Exibir informações sobre a cafeteria.
-        - Apresentar os produtos disponíveis.
-        - Disponibilizar um formulário de contato.
+## Funcionalidades
 
-    Requisitos Não Funcionais:
-        - Layout organizado e intuitivo.
-        - Código HTML semântico e bem indentado.
-        - Compatibilidade com navegadores modernos.
-        - Design responsivo (se você pretende fazer).
+O website conta com as seguintes páginas e funcionalidades:
 
-    Requisitos Estruturais:
-        - Organização padronizada das pastas.
-        - Separação entre HTML, CSS e JavaScript.
+- **Página Inicial:** apresentação da cafeteria e de sua identidade visual.
+- **Cardápio:** exposição dos produtos disponíveis, com informações e preços.
+- **Detalhes do Produto:** apresentação individual dos produtos.
+- **Carrinho:** interface para visualização dos produtos selecionados.
+- **Contato:** página destinada à apresentação de informações de contato.
 
-## Etapa 3 - Estrutura Técnica
+## Tecnologias Utilizadas
 
+- HTML5 — estruturação das páginas.
+- CSS3 — estilização, identidade visual e responsividade.
+- JavaScript — implementação de funcionalidades e interatividade.
 
-# Estrutura da Pastas
-        cafecentral-site/
-    │
-    ├───── Back-End/
-    │   ├── db.js
-    │   ├── package-lock.json
-    │   ├── package.json
-    │   └── server.js
-    │
-    ├───── Front-End/
-    │   ├── css/
-    │   │    ├── auth.css
-    │   │    ├── cardapio.css
-    │   │    ├── contato.css
-    │   │    ├── index.css
-    │   │    ├── sobre.css
-    │   │    └── style.css
-    │   │
-    │   ├── data/
-    │   │    └── cardapio.json
-    │   │ 
-    │   ├── img/
-    │   │    ├── baguete_recheada.png
-    │   │    ├── bolo_red_velvet.png
-    │   │    ├── brownie_de_chocolate_com_nozes.png
-    │   │    ├── cafe_central_interior.png
-    │   │    ├── cafe_central_logo_classic.png
-    │   │    ├── cappuccino_classico.png
-    │   │    ├── croissant_amanteigado.png
-    │   │    ├── espresso.png
-    │   │    ├──  latte_macchiato.png
-    │   │    ├── mocha.png
-    │   │    ├── pao_de_queijo_artesanal.png
-    │   │    ├── quiche_lorraine.png
-    │   │    ├── sanduiche_de_queijo_quente.png
-    │   │    └── torta_de_maca_com_sorvete.png
-    │   │ 
-    │   ├── js/
-    │   │    ├── auth.js
-    │   │    ├── cardapio.js
-    │   │    └── contato.js
-    │   │ 
-    │   ├── pages/
-    │   │    ├── cadastro.html
-    │   │    ├── cardapio.html
-    │   │    ├── CE1.html
-    │   │    ├── CE2.html
-    │   │    ├── contato.html
-    │   │    ├── DS1.html
-    │   │    ├── DS2.html
-    │   │    ├── login.html
-    │   │    ├── SL1.html
-    │   │    ├── SL2.html
-    │   │    └── sobre.html
-    │   └── index.html
-    │
-    ├── .gitignore 
-    └── README.md
+## Identidade Visual
 
+O projeto utiliza uma identidade visual inspirada no ambiente tradicional das cafeterias, com predominância de tons marrons e elementos visuais relacionados ao café.
 
-# Tecnologias:
-    - HTML5
-    - CSS3
-    - JavaScript
-    - Visual Studio Code
-    - MySQL WorkBeach
+A proposta visual busca transmitir uma experiência acolhedora, mantendo consistência entre as diferentes páginas do website.
 
+## Estrutura do Projeto
 
-## Etapa 4 -Registro das Decisões
+O desenvolvimento foi organizado em diretórios destinados à separação dos arquivos de interface, estilos, scripts e páginas, facilitando a manutenção e a organização do código.
 
-    Durante o desenvolvimento do projeto foram adotadas as seguintes decisões:
+## Como Executar
 
-    - Utilização de uma arquitetura separando Front-End e Back-End para facilitar a manutenção.
-    - Uso de HTML5 semântico visando melhor acessibilidade e organização do código.
-    - Node.js e Express.js para o desenvolvimento da API.
-    - MySQL como banco de dados relacional.
-    - Arquivos JSON utilizados inicialmente para simulação dos dados.
-    - Interface totalmente responsiva para computadores, tablets e smartphones.
-    - Código organizado em módulos visando escalabilidade.
-    - Git e GitHub utilizados para versionamento do projeto.
+1. Clone este repositório:
 
-# Objetivo Final
+```bash
+git clone https://github.com/EduardoDev421/CafeCentral-Site.git
+```
 
-    Desenvolver uma aplicação web moderna e responsiva para uma cafeteria, com o objetivo de apresentar o cardápio digital, facilitar o acesso às informações do estabelecimento e oferecer uma experiência prática e intuitiva aos clientes, utilizando tecnologias de desenvolvimento web para garantir desempenho, organização e boa usabilidade.
+2. Acesse a pasta do projeto.
+3. Localize o diretório `Front-End`.
+4. Abra o arquivo `index.html` em um navegador.
+
+Não é necessário instalar dependências para executar a versão web.
+
+## Objetivos de Aprendizado
+
+O desenvolvimento do Café Central proporcionou a aplicação prática de conceitos fundamentais de desenvolvimento web, incluindo:
+
+- Estruturação de páginas utilizando HTML.
+- Estilização e organização visual com CSS.
+- Manipulação de elementos e interatividade com JavaScript.
+- Organização de arquivos e diretórios.
+- Desenvolvimento de interfaces voltadas à experiência do usuário.
+- Aplicação de conceitos de responsividade.
+
+## Natureza do Projeto
+
+Este projeto foi desenvolvido exclusivamente para fins acadêmicos e educacionais. O Café Central representa uma cafeteria fictícia e não corresponde a um estabelecimento comercial real.
+
+## Desenvolvedor
+
+**Eduardo Gabriel Leite da Rocha**
+
+GitHub: https://github.com/EduardoDev421
+LinkedIn: https://www.linkedin.com/in/eduardo-gabriel-983578407/
+
+---
+
+Projeto acadêmico desenvolvido durante o curso Técnico em Desenvolvimento de Sistemas.
